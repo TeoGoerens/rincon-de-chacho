@@ -42,41 +42,16 @@ export default class CronicaCommentController {
     }
   };
 
-  // ---------- UPDATE LIKE ON A COMMENT ----------
-  updateCommentLike = async (req, res, next) => {
+  // ---------- REACT TO A COMMENT OR REPLY ----------
+  toggleReaction = async (req, res, next) => {
     try {
-      const userId = req.user.id;
-      const commentId = req.params.mid;
-
-      const updatedComment = await repository.updateCommentLike(
-        userId,
-        commentId
-      );
-
-      res.status(200).json({
-        message: `Like's array has been updated for comment ${commentId}`,
-        updatedComment,
+      const result = await repository.toggleReaction(req.user.id, {
+        commentId: req.params.mid,
+        replyId: req.params.rid,
+        reaction: req.body.reaction,
       });
-    } catch (error) {
-      next(error);
-    }
-  };
 
-  // ---------- UPDATE DISLIKE ON A COMMENT ----------
-  updateCommentDislike = async (req, res, next) => {
-    try {
-      const userId = req.user.id;
-      const commentId = req.params.mid;
-
-      const updatedComment = await repository.updateCommentDislike(
-        userId,
-        commentId
-      );
-
-      res.status(200).json({
-        message: `Dislike's array has been updated for comment ${commentId}`,
-        updatedComment,
-      });
+      res.status(200).json({ message: "Reacción actualizada", ...result });
     } catch (error) {
       next(error);
     }
@@ -165,50 +140,6 @@ export default class CronicaCommentController {
 
       res.status(200).json({
         message: `Reply ${replyId} has been properly updated`,
-        updatedReply,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
-
-  // ---------- UPDATE LIKE ON A REPLY ----------
-  updateReplyLike = async (req, res, next) => {
-    try {
-      const userId = req.user.id;
-      const commentId = req.params.mid;
-      const replyId = req.params.rid;
-
-      const updatedReply = await repository.updateReplyLike(
-        userId,
-        commentId,
-        replyId
-      );
-
-      res.status(200).json({
-        message: `Reply ${replyId} has had its likes properly updated`,
-        updatedReply,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
-
-  // ---------- UPDATE DISLIKE ON A REPLY ----------
-  updateReplyDislike = async (req, res, next) => {
-    try {
-      const userId = req.user.id;
-      const commentId = req.params.mid;
-      const replyId = req.params.rid;
-
-      const updatedReply = await repository.updateReplyDislike(
-        userId,
-        commentId,
-        replyId
-      );
-
-      res.status(200).json({
-        message: `Reply ${replyId} has had its dislikes properly updated`,
         updatedReply,
       });
     } catch (error) {

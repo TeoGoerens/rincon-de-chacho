@@ -17,9 +17,7 @@ router.get("/:cid", authMiddleware, controller.getAllCommentsByCronicaId);
 router.post("/:cid", authMiddleware, controller.createCommentOnACronica);
 
 // ---------- PUT ROUTES ----------
-router.put("/:mid/like", authMiddleware, controller.updateCommentLike);
-
-router.put("/:mid/dislike", authMiddleware, controller.updateCommentDislike);
+router.put("/:mid/reaction", authMiddleware, controller.toggleReaction);
 
 router.put("/:mid", authMiddleware, controller.updateCommentOnCronica);
 
@@ -40,12 +38,10 @@ router.put(
   controller.updateReplyOnAComment
 );
 
-router.put("/:mid/reply/:rid/like", authMiddleware, controller.updateReplyLike);
-
 router.put(
-  "/:mid/reply/:rid/dislike",
+  "/:mid/reply/:rid/reaction",
   authMiddleware,
-  controller.updateReplyDislike
+  controller.toggleReaction
 );
 
 // ---------- DELETE ROUTES ----------

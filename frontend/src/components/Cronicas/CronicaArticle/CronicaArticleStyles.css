@@ -1,0 +1,275 @@
+/* ═══════════════════════════════════════════════════════════
+   CRÓNICA: PORTADA, GALERÍA Y VISOR  —  El Rincón de Chacho
+   Prefijos: cra- (artículo) · crl- (visor de fotos)
+   ═══════════════════════════════════════════════════════════ */
+
+.cra { background: var(--bg-deep); }
+
+/* ── Portada ── */
+.cra-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100vh - 80px);
+  min-height: calc(100svh - 80px);
+  overflow: hidden;
+  background: var(--bg-panel);
+}
+
+.cra-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Oscurece solo donde va el texto: la foto se sigue viendo */
+.cra-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px;
+  background: linear-gradient(
+    to top,
+    var(--bg-deep) 0%,
+    rgba(10, 10, 10, 0.88) 28%,
+    rgba(10, 10, 10, 0.45) 55%,
+    rgba(10, 10, 10, 0.05) 80%
+  );
+}
+
+.cra-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.cra-hero-content .cra-year {
+  font-family: var(--display-font);
+  font-size: var(--text-lg);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--ls-wide);
+  color: var(--color-cronicas-soft);
+}
+
+.cra-hero-content .cra-title {
+  font-family: var(--accent-font);
+  font-size: clamp(2.6rem, min(9vw, 13vh), 6rem);
+  font-weight: var(--fw-regular);
+  line-height: 0.98;
+  color: var(--text-bright);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.cra-hero-content .cra-subtitle {
+  max-width: 620px;
+  font-family: var(--secondary-font);
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--text-body-dark);
+}
+
+.cra-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+.cra-meta > img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: var(--radius-full);
+  background: var(--bg-card-dark);
+  border: 1px solid var(--border-soft);
+}
+.cra-meta .cra-author,
+.cra-meta .cra-date {
+  display: block;
+  font-family: var(--secondary-font);
+}
+.cra-meta .cra-author {
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text-bright);
+}
+.cra-meta .cra-date { font-size: var(--text-xs); color: var(--text-body-dark); }
+
+/* ── Relato ── */
+.cra-body { padding: var(--space-xl) var(--space-lg) 0; }
+.cra-body img { cursor: zoom-in; }
+/* "Completa": de borde a borde, saliendo del padding del relato */
+.cra-body > figure[data-size="full"] { margin-inline: calc(-1 * var(--space-lg)); }
+
+/* ── Secciones de multimedia ── */
+.cra-section {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--space-lg) 0;
+}
+.cra-section--narrow { max-width: calc(680px + 2 * var(--space-lg)); }
+
+.cra-section .cra-section-title {
+  margin-bottom: var(--space-md);
+  font-family: var(--display-font);
+  font-size: var(--text-xl);
+  font-weight: var(--fw-extrabold);
+  color: var(--text-bright);
+}
+
+/* Columnas: cada foto conserva su proporción, no se recorta a nadie */
+.cra-gallery { columns: 3 280px; column-gap: var(--space-sm); }
+
+.cra-photo {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-sm);
+  break-inside: avoid;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  cursor: zoom-in;
+}
+.cra-photo img {
+  display: block;
+  width: 100%;
+  min-height: 80px;
+  background: var(--bg-card-dark);
+  transition: filter var(--transition-slow);
+}
+.cra-photo:hover img { filter: brightness(1.12); }
+.cra-photo .cra-photo-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--space-lg) var(--space-sm) var(--space-xs);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  font-family: var(--secondary-font);
+  font-size: var(--text-xs);
+  text-align: left;
+  color: var(--text-bright);
+}
+
+.cra-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.cra-videos--single { grid-template-columns: minmax(0, 1fr); }
+.cra-videos video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.cra-audios { display: flex; flex-direction: column; gap: var(--space-sm); }
+.cra-audios figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background: var(--bg-card-dark);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+}
+.cra-audios audio { width: 100%; color-scheme: dark; }
+
+.cra-section figcaption {
+  margin-top: var(--space-xs);
+  font-family: var(--secondary-font);
+  font-size: var(--text-sm);
+  color: var(--text-body-dark);
+}
+
+/* ── Visor ── */
+.crl {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background: var(--overlay-photo);
+  outline: none;
+  touch-action: pan-y pinch-zoom;
+}
+.crl-image {
+  max-width: 100%;
+  min-height: 0;
+  max-height: calc(100% - 4rem);
+  object-fit: contain;
+  border-radius: var(--radius-xs);
+  animation: crl-in var(--transition-base);
+}
+@keyframes crl-in { from { opacity: 0; } }
+
+.crl-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 1.5rem;
+}
+.crl-footer p {
+  font-family: var(--secondary-font);
+  font-size: var(--text-base);
+  color: var(--text-bright);
+}
+.crl-footer span {
+  font-family: var(--display-font);
+  font-size: var(--text-sm);
+  color: var(--text-body-dark);
+  white-space: nowrap;
+}
+
+.crl .crl-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  background: var(--bg-card-dark);
+  border: 1px solid var(--border-soft);
+  transition: border-color var(--transition-base);
+}
+.crl .crl-btn i { color: var(--text-bright); }
+.crl .crl-btn:hover { border-color: var(--third-color); }
+.crl .crl-close { top: var(--space-sm); right: var(--space-sm); }
+.crl .crl-prev { left: var(--space-sm); top: 50%; translate: 0 -50%; }
+.crl .crl-next { right: var(--space-sm); top: 50%; translate: 0 -50%; }
+
+@media (max-width: 600px) {
+  .cra-hero-content { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+  .cra-body { padding: var(--space-lg) var(--space-md) 0; }
+  .cra-body > figure[data-size="full"],
+  .cra-body > figure[data-size="wide"] { margin-inline: calc(-1 * var(--space-md)); }
+  .cra-body > figure[data-size="wide"] img { border-radius: 0; }
+  .cra-section { padding: var(--space-xl) var(--space-md) 0; }
+  .cra-section--narrow { max-width: none; }
+  .cra-gallery { columns: 2; column-gap: var(--space-xs); }
+  .cra-photo { margin-bottom: var(--space-xs); border-radius: var(--radius-sm); }
+  .cra-photo .cra-photo-caption { font-size: var(--text-2xs); }
+  .cra-videos { grid-template-columns: minmax(0, 1fr); }
+  .crl { padding: var(--space-xs); }
+  /* En el celular se pasa deslizando: las flechas bajan para no tapar */
+  .crl .crl-prev, .crl .crl-next { top: auto; bottom: var(--space-sm); translate: none; }
+  .crl-footer { flex-direction: column; align-items: center; gap: var(--space-3xs); padding-inline: 3.5rem; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crl-image { animation: none; }
+}

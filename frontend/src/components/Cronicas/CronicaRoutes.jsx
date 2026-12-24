@@ -1,27 +1,24 @@
 import React from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import CronicaHome from "./CronicaHome/CronicaHome";
 import CronicaDetail from "./CronicaDetail/CronicaDetail";
-import CurrentlyWorking from "../Layout/SoonTag/CurrentlyWorking";
 
-const CronicaRoutes = () => {
-  return (
-    <>
-      <Routes>
-        {/* Ruta principal para CronicaHome */}
-        <Route path="/" element={<CronicaHome />} />
+/* Sub-secciones que estuvieron publicadas "en construcción" */
+const RETIRED_PATHS = ["premios", "solicitada", "pizarra"];
 
-        {/* Nuevas rutas específicas */}
-        <Route path="premios" element={<CurrentlyWorking />} />
-        <Route path="solicitada" element={<CurrentlyWorking />} />
-        <Route path="pizarra" element={<CurrentlyWorking />} />
-
-        {/* Ruta dinámica para CronicaDetail */}
-        <Route path=":id" element={<CronicaDetail />} />
-      </Routes>
-    </>
-  );
-};
+const CronicaRoutes = () => (
+  <Routes>
+    <Route path="/" element={<CronicaHome />} />
+    {RETIRED_PATHS.map((path) => (
+      <Route
+        key={path}
+        path={path}
+        element={<Navigate to="/cronicas" replace />}
+      />
+    ))}
+    <Route path=":id" element={<CronicaDetail />} />
+  </Routes>
+);
 
 export default CronicaRoutes;

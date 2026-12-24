@@ -1,471 +1,290 @@
-/* -------------------------------------------- */
-/* --------------- CRONICA TITLE -------------- */
-/* -------------------------------------------- */
+/* ═══════════════════════════════════════════════════════════
+   CRÓNICAS: LISTADO  —  El Rincón de Chacho
+   Prefijo: crh-
+   ═══════════════════════════════════════════════════════════ */
 
-.cronica-title {
-  margin: 1rem auto 0rem;
+.crh {
+  min-height: calc(100vh - 80px);
+  background: var(--bg-deep);
 }
 
-.cronica-title h1 {
-  font-size: 3rem;
+.crh--state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+.crh--state p {
   font-family: var(--secondary-font);
-  font-weight: normal;
-  text-transform: uppercase;
-  text-align: center;
+  font-size: var(--text-base);
+  color: var(--text-body-dark);
 }
 
-.cronica-title h1 span {
-  font-size: 3.5rem;
-  font-family: var(--accent-font);
-  font-weight: bolder;
-  text-transform: none;
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  background-clip: text;
-  color: transparent;
-}
-
-.cronica-title h3 {
-  font-size: 0.9rem;
-  font-family: var(--secondary-font);
-  font-weight: 300;
-  text-transform: uppercase;
-  letter-spacing: 5px;
-  text-align: center;
-}
-
-.cronica-title .cronica-title-border {
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  height: 5px;
-  width: 150px;
-  margin: 1.5rem auto 0rem;
-}
-
-/* --------------------------------------------- */
-/* --------------- CRONICA NEWEST -------------- */
-/* --------------------------------------------- */
-
-.cronica-newest {
-  width: clamp(300px, 100%, 800px);
-  margin: 2.5rem auto 0rem;
-  border-radius: 10px;
+/* ── Última crónica ── */
+.crh .crh-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  /* Deja asomar la línea de tiempo: invita a seguir bajando */
+  min-height: calc(88vh - 80px);
   overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: var(--bg-panel);
 }
 
-.cronica-newest article .cronica-image {
-  position: relative;
-  max-height: 300px;
-}
-
-.cronica-newest article .cronica-image span {
-  font-size: 0.8rem;
+.crh .crh-hero-image {
   position: absolute;
-  right: 0.8rem;
-  top: 0.8rem;
-  color: white;
-  background-color: var(--fourth-color);
-  padding: 0.3rem 0.5rem;
-  border-radius: 50px;
-  cursor: pointer;
-}
-
-.cronica-newest article .cronica-image span i {
-  color: white;
-  margin-right: 0.3rem;
-}
-
-.cronica-newest article .cronica-image img {
-  width: 100%;
-  max-height: 300px;
-  object-fit: cover;
-  display: block;
-}
-
-.cronica-newest article .cronica-details {
-  background-color: white;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.cronica-newest article .cronica-details .cronica-details-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 2rem;
-}
-
-.cronica-newest article .cronica-details .cronica-details-title h3 {
-  font-size: 1.3rem;
-  font-weight: 600;
-  font-family: var(--secondary-font);
-}
-
-.cronica-newest article .cronica-details .cronica-details-title span {
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  padding: 0.35rem 1rem;
-  border-radius: 10px;
-  color: white;
-  font-weight: bold;
-}
-
-.cronica-newest article .cronica-details > p {
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  font-family: var(--secondary-font);
-  font-weight: 300;
-}
-
-.cronica-newest article .cronica-details .cronica-icons {
-  margin-top: 1rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  align-items: center;
-  column-gap: 1rem;
-  row-gap: 0.5rem;
-  background-color: rgba(229, 46, 113, 0.1);
-  padding: 1rem 0.5rem;
-  border-radius: 10px;
-}
-
-.cronica-newest article .cronica-details .cronica-icons .cronica-icons-content {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: center;
-}
-
-.cronica-newest
-  article
-  .cronica-details
-  .cronica-icons
-  .cronica-icons-content
-  p {
-  font-size: 0.9rem;
-}
-
-.cronica-newest article .cronica-details .cronica-read-btn {
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  padding: 0.35rem 1rem;
-  border-radius: 10px;
-  color: white;
-  font-weight: bold;
-  width: 110px;
-  text-align: center;
-  align-self: center;
-  margin-top: 2rem;
-}
-
-/* --------------------------------------------- */
-/* --------------- CRONICA INTERACTIVE --------- */
-/* --------------------------------------------- */
-
-.cronica-interactive {
-  margin-top: 3rem;
-}
-
-.cronica-interactive h2 {
-  font-size: 2rem;
-  font-family: var(--accent-font);
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  background-clip: text;
-  color: transparent;
-  display: inline-block;
-}
-
-.cronica-interactive .cronica-interactive-content {
-  margin-top: 1.5rem;
-  display: flex;
-  gap: 2rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card {
-  width: 350px;
-  height: 350px;
-  background-color: white;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1rem;
-  position: relative;
-  transition: all ease-in-out 0.5s;
-}
-
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #ff8a00, #e52e71); /* El gradiente */
-  z-index: -1;
-  opacity: 0; /* Inicialmente invisible */
-  transition: opacity 0.5s ease; /* Transición suave en el hover */
-  border-radius: 10px; /* Para coincidir con las esquinas redondeadas */
-}
-
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card
-  img {
-  width: 120px;
-  border-radius: 50%;
-  padding: 0.5rem;
-  background-color: white;
-}
-
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card
-  h3 {
-  font-family: var(--secondary-font);
-  margin-top: 1.5rem;
-  font-weight: 900;
-  transition: all ease-in-out 0.5s;
-}
-
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card
-  p {
-  text-align: center;
-  font-size: 0.8rem;
-  font-family: var(--secondary-font);
-  font-weight: 300;
-  margin-top: 0.5rem;
-  transition: all ease-in-out 0.5s;
-}
-
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card
-  .cronica-interactive-btn {
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  padding: 0.35rem 1rem;
-  font-size: 0.85rem;
-  border-radius: 10px;
-  color: white;
-  display: inline-block;
-  width: 110px;
-  text-align: center;
-  margin-top: auto;
-  font-weight: bold;
-  transition: scale ease-in-out 0.2s;
-}
-
-/* --------------- HOVER EFFECTS --------------- */
-
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card:hover {
-  background-color: transparent;
-}
-
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card:hover::before {
-  opacity: 1; /* Se revela el gradiente con un hover */
-}
-
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card:hover
-  h3,
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card:hover
-  p {
-  color: white;
-}
-
-.cronica-interactive
-  .cronica-interactive-content
-  .cronica-interactive-content-card:hover
-  .cronica-interactive-btn {
-  background: white;
-  color: #e52e71;
-}
-
-.cronica-interactive-btn:hover {
-  scale: 1.1;
-}
-
-/* --------------------------------------------- */
-/* --------------- CRONICA OLDER --------------- */
-/* --------------------------------------------- */
-
-.cronica-older {
-  margin-block: 3rem;
-}
-
-.cronica-older h2 {
-  font-size: 2rem;
-  font-family: var(--accent-font);
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  background-clip: text;
-  color: transparent;
-  display: inline-block;
-}
-
-.cronica-older .cronica-older-content {
-  margin-top: 2.5rem;
-  display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.cronica-older .cronica-older-content article {
-  width: clamp(300px, 100%, 500px);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.cronica-older .cronica-older-content article .cronica-image {
-  position: relative;
-  max-height: 300px;
-}
-
-.cronica-older .cronica-older-content article .cronica-image img {
-  width: 100%;
-  max-height: 300px;
+  margin: 0;
   object-fit: cover;
-  display: block;
+  transition: scale 1.2s cubic-bezier(0.2, 0, 0.2, 1);
+}
+.crh .crh-hero:hover .crh-hero-image { scale: 1.02; }
+
+.crh .crh-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px;
+  background: linear-gradient(
+    to top,
+    var(--bg-deep) 0%,
+    rgba(10, 10, 10, 0.88) 28%,
+    rgba(10, 10, 10, 0.4) 58%,
+    rgba(10, 10, 10, 0.05) 85%
+  );
 }
 
-.cronica-older .cronica-older-content article .cronica-details {
-  background-color: white;
-  padding: 1rem;
+.crh-hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--space-xl) var(--space-xl);
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
 }
 
-.cronica-older
-  .cronica-older-content
-  article
-  .cronica-details
-  .cronica-details-title {
-  display: flex;
-  justify-content: space-between;
+.crh .crh-eyebrow {
+  display: inline-flex;
   align-items: center;
-  gap: 2rem;
-}
-
-.cronica-older
-  .cronica-older-content
-  article
-  .cronica-details
-  .cronica-details-title
-  h3 {
-  font-size: 1.3rem;
-  font-weight: 600;
+  gap: var(--space-xs);
   font-family: var(--secondary-font);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-cronicas-soft);
+}
+.crh-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-cronicas);
 }
 
-.cronica-older
-  .cronica-older-content
-  article
-  .cronica-details
-  .cronica-details-title
-  span {
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  padding: 0.35rem 1rem;
-  border-radius: 10px;
-  color: white;
-  font-weight: bold;
+.crh-hero-content h1 {
+  max-width: 900px;
+  font-family: var(--accent-font);
+  font-size: clamp(2.6rem, min(8.5vw, 12vh), 5.5rem);
+  font-weight: var(--fw-regular);
+  line-height: 0.98;
+  color: var(--text-bright);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
-
-.cronica-older .cronica-older-content article .cronica-details > p {
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
+.crh-hero-content p {
+  max-width: 600px;
   font-family: var(--secondary-font);
-  font-weight: 300;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--text-body-dark);
 }
 
-.cronica-older .cronica-older-content article .cronica-details .cronica-icons {
-  margin-top: 1rem;
+.crh .crh-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--third-color);
+  font-family: var(--secondary-font);
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+  color: var(--bg-deep);
+  transition: background var(--transition-base);
+}
+.crh .crh-hero-btn svg, .crh .crh-hero-btn path { color: var(--bg-deep); }
+.crh .crh-hero:hover .crh-hero-btn { background: var(--text-bright); }
+
+/* ── Línea de tiempo ── */
+.crh-past {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--space-xl);
+}
+.crh-past > header { margin-bottom: var(--space-xl); }
+.crh-past h2 {
+  font-family: var(--display-font);
+  font-size: var(--text-xl);
+  font-weight: var(--fw-extrabold);
+  color: var(--text-bright);
+}
+.crh-past > header p {
+  margin-top: var(--space-2xs);
+  font-family: var(--secondary-font);
+  font-size: var(--text-base);
+  color: var(--text-body-dark);
+}
+
+.crh-timeline {
+  --crh-year: 11rem;
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  background: linear-gradient(var(--border-soft), var(--border-soft)) no-repeat
+    var(--crh-year) 0 / 1px 100%;
+}
+
+.crh-item {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-columns: var(--crh-year) minmax(0, 1fr);
+  column-gap: var(--space-xl);
   align-items: center;
-  column-gap: 1rem;
-  row-gap: 0.5rem;
-  background-color: rgba(229, 46, 113, 0.1);
-  padding: 1rem 0.5rem;
-  border-radius: 10px;
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.7s ease, translate 0.7s ease;
+}
+.crh-item--visible { opacity: 1; translate: none; }
+.crh-item::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--crh-year) - 5px);
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
+  border-radius: var(--radius-full);
+  background: var(--color-cronicas);
+  box-shadow: 0 0 0 5px var(--bg-deep);
 }
 
-.cronica-older
-  .cronica-older-content
-  article
-  .cronica-details
-  .cronica-icons
-  .cronica-icons-content {
+.crh-item .crh-item-year {
+  font-family: var(--display-font);
+  font-size: 3.4rem;
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-bright);
+}
+
+.crh .crh-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  overflow: hidden;
+  background: var(--bg-card-dark);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  transition: border-color var(--transition-slow);
+}
+.crh .crh-card:hover, .crh .crh-card:focus-visible { border-color: var(--color-cronicas-border); }
+
+.crh-card-image { overflow: hidden; min-height: 240px; position: relative; }
+.crh .crh-card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  transition: scale 0.9s cubic-bezier(0.2, 0, 0.2, 1);
+}
+.crh .crh-card:hover .crh-card-image img { scale: 1.03; }
+
+.crh-card-body {
   display: flex;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+}
+.crh-card-body h3 {
+  font-family: var(--display-font);
+  font-size: 1.6rem;
+  font-weight: var(--fw-extrabold);
+  line-height: 1.15;
+  color: var(--text-bright);
+  overflow-wrap: anywhere;
+}
+.crh-card-body p {
+  font-family: var(--secondary-font);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--text-body-dark);
+}
+.crh-card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+.crh-card-footer small {
+  font-family: var(--secondary-font);
+  font-size: var(--text-xs);
+  color: var(--text-muted-dark);
+}
+.crh .crh-cta {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: var(--space-2xs);
+  white-space: nowrap;
+  font-family: var(--secondary-font);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--third-color);
+}
+.crh .crh-cta svg, .crh .crh-cta path { color: var(--third-color); }
+
+/* ════════════════ RESPONSIVE ════════════════ */
+
+@media (max-width: 1100px) {
+  .crh-hero-content, .crh-past { padding-inline: var(--space-lg); }
+  .crh-timeline { --crh-year: 7.5rem; }
+  .crh-item { column-gap: var(--space-lg); }
+  .crh-item .crh-item-year { font-size: 2.5rem; }
 }
 
-.cronica-older
-  .cronica-older-content
-  article
-  .cronica-details
-  .cronica-icons
-  .cronica-icons-content
-  p {
-  font-size: 0.9rem;
-}
-
-.cronica-older
-  .cronica-older-content
-  article
-  .cronica-details
-  .cronica-read-btn {
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  padding: 0.35rem 1rem;
-  border-radius: 10px;
-  color: white;
-  font-weight: bold;
-  width: 110px;
-  text-align: center;
-  align-self: center;
-  margin-top: 2rem;
-}
-
-/* --------------------------------------------- */
-/* --------------- MEDIA QUERIES --------------- */
-/* --------------------------------------------- */
-
-@media only screen and (max-width: 1200px) {
-}
-
-@media only screen and (max-width: 750px) {
-  .cronica-newest article .cronica-details .cronica-icons {
-    grid-template-columns: 1fr 1fr 1fr;
+@media (max-width: 768px) {
+  /* La línea pasa al borde y el año queda arriba de su tarjeta */
+  .crh-timeline { background-position: 5px 0; }
+  .crh-item {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-sm);
+    padding-left: var(--space-lg);
   }
+  .crh-item::before { left: 0; top: 0.9rem; }
+  .crh .crh-card { grid-template-columns: minmax(0, 1fr); }
+  .crh-card-image { min-height: 0; aspect-ratio: 16 / 10; }
+  .crh-card-body { padding: var(--space-md); }
+}
 
-  .cronica-newest
-    article
-    .cronica-details
-    .cronica-icons
-    .cronica-icons-content:nth-child(4) {
-    grid-column: 2/3;
-  }
+@media (max-width: 600px) {
+  .crh-hero-content { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+  .crh-past { padding: var(--space-xl) var(--space-md); }
+  .crh-item { padding-left: var(--space-md); }
+}
 
-  @media only screen and (max-width: 500px) {
-    .cronica-older .cronica-older-filter {
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-  }
+@media (prefers-reduced-motion: reduce) {
+  .crh-item { opacity: 1; translate: none; transition: none; }
+  .crh .crh-hero-image, .crh .crh-card-image img { transition: none; }
+  .crh .crh-hero:hover .crh-hero-image, .crh .crh-card:hover .crh-card-image img { scale: none; }
 }

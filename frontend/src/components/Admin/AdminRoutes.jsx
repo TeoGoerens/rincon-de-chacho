@@ -36,7 +36,6 @@ import PodridaPlayerDetail from "./AdminPodrida/Podridas/PodridaPlayerDetail";
 
 //Admin CRONICAS Components
 import AdminCronicasPanel from "./AdminCronicas/AdminCronicasPanel";
-import CronicaIndex from "./AdminCronicas/Cronicas/CronicaIndex";
 
 //Admin CHACHOS Components
 import AdminChachosPanel from "./AdminChachos/AdminChachosPanel";
@@ -64,8 +63,7 @@ import MatchStatsIndex from "./AdminChachos/MatchStats/MatchStatsIndex";
 import MatchStatsCreate from "./AdminChachos/MatchStats/MatchStatsCreate/MatchStatsCreate";
 import MatchStatsUpdate from "./AdminChachos/MatchStats/MatchStatsUpdate/MatchStatsUpdate";
 import MatchStatsDetail from "./AdminChachos/MatchStats/MatchStatsDetail/MatchStatsDetail";
-import CreateCronica from "./AdminCronicas/Cronicas/CreateCronica";
-import UpdateCronica from "./AdminCronicas/Cronicas/UpdateCronica";
+import CronicaEditorPage from "./AdminCronicas/Editor/CronicaEditorPage";
 
 const AdminRoutes = () => {
   return (
@@ -135,29 +133,10 @@ const AdminRoutes = () => {
 
         {/* --------------- ADMIN CRONICAS --------------- */}
 
-        <Route path="cronicas/crear" element={<CreateCronica />} />
-        <Route path="cronicas/editar/:id" element={<UpdateCronica />} />
+        <Route path="cronicas" element={<AdminCronicasPanel />} />
+        <Route path="cronicas/crear" element={<CronicaEditorPage />} />
+        <Route path="cronicas/editar/:id" element={<CronicaEditorPage />} />
 
-        <Route path="cronicas/*" element={<AdminCronicasPanel />}>
-          {/* Ruta por defecto de cronicas */}
-          <Route index element={<CronicaIndex />} />
-
-          {/* Cronicas routes */}
-          <Route
-            path="premios"
-            element={<h2>Aca estaria el dashboard de premios</h2>}
-          />
-          {/* Cronicas routes */}
-          <Route
-            path="solicitada"
-            element={<h2>Aca estaria el dashboard de solicitada</h2>}
-          />
-          {/* Cronicas routes */}
-          <Route
-            path="pizarra"
-            element={<h2>Aca estaria el dashboard de pizarra</h2>}
-          />
-        </Route>
         {/* --------------- ADMIN CHACHOS --------------- */}
         <Route path="chachos/*" element={<AdminChachosPanel />}>
           <Route

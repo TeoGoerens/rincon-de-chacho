@@ -1,217 +1,154 @@
 //Import React & Hooks
-import React from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import React, { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 
 //Import CSS & styles
 import "./CronicaHomeStyles.css";
 
+//Import helpers
+import contentSummary, {
+  plural,
+} from "../../../helpers/cronicas/contentSummary";
+
 //Import React Query functions
 import fetchAllCronicas from "../../../reactquery/cronica/fetchAllCronicas";
-import updateCronicaViewsById from "../../../reactquery/cronica/updateCronicaViewsById";
 
-//Import helpers
-import { formatDate } from "../../../helpers/dateFormatter";
+//----------------------------------------
+//HELPERS
+//----------------------------------------
 
-//Import components
-import imageTrophy from "../../../assets/images/cronicas/trophy.png";
-import ImagePencil from "../../../assets/images/cronicas/pencil.png";
-import ImageEnvelope from "../../../assets/images/cronicas/envelope.png";
+const Arrow = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M5 12h14M13 6l6 6-6 6"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/* Aparece al entrar en pantalla */
+const TimelineItem = ({ cronica }) => {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        element.classList.add("crh-item--visible");
+        observer.disconnect();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const summary = contentSummary(cronica);
+
+  return (
+    <li className="crh-item" ref={ref}>
+      <span className="crh-item-year">{cronica.year}</span>
+      <Link className="crh-card" to={`/cronicas/${cronica._id}`}>
+        <div className="crh-card-image">
+          <img
+            src={cronica.heroImage}
+            alt=""
+            loading="lazy"
+            style={{ objectPosition: `50% ${cronica.heroFocusY ?? 50}%` }}
+          />
+        </div>
+        <div className="crh-card-body">
+          <h3>{cronica.title}</h3>
+          <p>{cronica.subtitle}</p>
+          <div className="crh-card-footer">
+            <small>{summary}</small>
+            <div className="crh-cta">
+              Leer <Arrow />
+            </div>
+          </div>
+        </div>
+      </Link>
+    </li>
+  );
+};
 
 //----------------------------------------
 //COMPONENT
 //----------------------------------------
 
 const CronicaHome = () => {
-  const navigate = useNavigate();
-
-  // Utilizar React Query para manejar el estado de la petición de Cronicas
-  const {
-    data: cronicasData,
-    isLoading: isLoadingCronicas,
-    isError: isErrorCronicas,
-    error: errorCronicas,
-  } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["fetchAllCronicas"],
     queryFn: fetchAllCronicas,
   });
 
-  const { mutate: incrementViews } = useMutation({
-    mutationFn: (id) => updateCronicaViewsById(id),
-    onSuccess: (updatedCronica) => {
-      // Una vez incrementadas las views con éxito, navegas al detalle
-      navigate(`/cronicas/${updatedCronica.cronicaUpdated._id}`);
-    },
-    onError: (error) => {
-      console.error("Error al actualizar las vistas:", error.message);
-    },
-  });
+  const [latest, ...previous] = data?.cronicas ?? [];
 
-  // Manejar estados de carga y error de ambas queries
-  if (isLoadingCronicas) return <p>Cargando crónicas...</p>;
-  if (isErrorCronicas) return <p>Error en crónicas: {errorCronicas.message}</p>;
+  if (isLoading || isError || !latest) {
+    return (
+      <div className="crh crh--state">
+        <p>
+          {isLoading
+            ? "Cargando crónicas..."
+            : isError
+              ? error.message
+              : "Todavía no hay crónicas publicadas."}
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <div className="container">
-      {/* -------------------------------------------------------------------------- */}
-      {/* ----------------Cronica Title ---------------------------------------------*/}
-      {/* -------------------------------------------------------------------------- */}
-      <section className="cronica-title">
-        <h1>
-          Las Crónicas de <span>Chacho</span>
-        </h1>
-        <h3>Un recorrido único a través de los años</h3>
-        <div className="cronica-title-border"></div>
-      </section>
-
-      {/* -------------------------------------------------------------------------- */}
-      {/* ----------------Cronica Newest --------------------------------------------*/}
-      {/* -------------------------------------------------------------------------- */}
-      <section className="cronica-newest">
-        {cronicasData?.cronicas?.length > 0 ? (
-          <article>
-            <div className="cronica-image">
-              <span>
-                <i className="fa-solid fa-arrow-trend-up"></i> Destacado
-              </span>
-              <img
-                src={
-                  cronicasData.cronicas[0]?.heroImage ||
-                  "/path/to/default-image.jpg"
-                }
-                alt={cronicasData.cronicas[0]?.title || "Imagen no disponible"}
-              />
-            </div>
-            <div className="cronica-details">
-              <div className="cronica-details-title">
-                <h3>{cronicasData.cronicas[0]?.title}</h3>
-                <span className="cronica-year">
-                  {cronicasData.cronicas[0]?.year}
-                </span>
-              </div>
-
-              <p>{cronicasData.cronicas[0]?.subtitle}</p>
-              <div className="cronica-icons">
-                <div className="cronica-icons-content">
-                  <i className="fa-regular fa-calendar-days"></i>
-                  <p>{formatDate(cronicasData.cronicas[0]?.publishedDate)}</p>
-                </div>
-                <div className="cronica-icons-content">
-                  <i class="fa-solid fa-eye"></i>
-                  <p>{cronicasData.cronicas[0]?.views}</p>
-                </div>
-                <div className="cronica-icons-content">
-                  <i class="fa-solid fa-heart"></i>
-                  <p>{cronicasData.cronicas[0]?.likes?.length}</p>
-                </div>
-                <div className="cronica-icons-content">
-                  <i class="fa-regular fa-comment"></i>
-                  <p>{cronicasData.cronicas[0]?.commentCount}</p>
-                </div>
-              </div>
-              <button
-                className="cronica-read-btn"
-                onClick={() => incrementViews(cronicasData.cronicas[0]?._id)}
-              >
-                Leer más
-              </button>
-            </div>
-          </article>
-        ) : (
-          <p>No hay cronicas recientes disponibles</p>
-        )}
-      </section>
-
-      {/* -------------------------------------------------------------------------- */}
-      {/* ----------------Cronica Interactive ---------------------------------------*/}
-      {/* -------------------------------------------------------------------------- */}
-      <section className="cronica-interactive">
-        <h2>No dejes de ser parte</h2>
-        <div className="cronica-interactive-content">
-          <div className="cronica-interactive-content-card">
-            <img src={imageTrophy} alt="Trofeo" />
-            <h3>Los Premios de Chacho</h3>
-            <p>
-              Nominá al más pollerudo del año, al borracho o al lírico. Además,
-              mirá quiénes fueron los históricos ganadores
-            </p>
-            <Link to="/cronicas/premios" className="cronica-interactive-btn">
-              Nominá
-            </Link>
+    <div className="crh">
+      {/* ── La última crónica ── */}
+      <Link className="crh-hero" to={`/cronicas/${latest._id}`}>
+        <img
+          className="crh-hero-image"
+          src={latest.heroImage}
+          alt=""
+          style={{ objectPosition: `50% ${latest.heroFocusY ?? 50}%` }}
+        />
+        <div className="crh-hero-content">
+          <div className="crh-eyebrow">
+            <div className="crh-eyebrow-dot" />
+            La última crónica · {latest.year}
           </div>
-          <div className="cronica-interactive-content-card">
-            <img src={ImagePencil} alt="Lapiz" />
-            <h3>Solicitada Especial</h3>
-            <p>
-              Dejá tu huella en la crónica del próximo año pidiéndole a Chacho
-              que tenga presente acontencimientos memorables
-            </p>
-            <Link to="/cronicas/solicitada" className="cronica-interactive-btn">
-              Participá
-            </Link>
-          </div>
-          <div className="cronica-interactive-content-card">
-            <img src={ImageEnvelope} alt="Sobre" />
-            <h3>La Pizarra Digital</h3>
-            <p>
-              Consultá quiénes son los soldados que nunca fallan a eventos
-              especiales como cumpleaños o viajes con amigos
-            </p>
-            <Link to="/cronicas/pizarra" className="cronica-interactive-btn">
-              Mirá
-            </Link>
+          <h1>{latest.title}</h1>
+          <p>{latest.subtitle}</p>
+          <div className="crh-hero-btn">
+            Leer la crónica <Arrow />
           </div>
         </div>
-      </section>
+      </Link>
 
-      {/* -------------------------------------------------------------------------- */}
-      {/* ----------------Cronica Older ---------------------------------------------*/}
-      {/* -------------------------------------------------------------------------- */}
-      <section className="cronica-older">
-        <h2>Crónicas pasadas</h2>
-
-        <div className="cronica-older-content">
-          {cronicasData?.cronicas?.slice(1).map((cronica) => (
-            <article key={cronica._id}>
-              <div className="cronica-image">
-                <img src={cronica.heroImage} alt={cronica.title} />
-              </div>
-              <div className="cronica-details">
-                <div className="cronica-details-title">
-                  <h3>{cronica.title}</h3>
-                  <span className="cronica-year">{cronica.year}</span>
-                </div>
-
-                <p>{cronica.subtitle}</p>
-                <div className="cronica-icons">
-                  <div className="cronica-icons-content">
-                    <i className="fa-regular fa-calendar-days"></i>
-                    <p>{formatDate(cronica.publishedDate)}</p>
-                  </div>
-                  <div className="cronica-icons-content">
-                    <i className="fa-solid fa-eye"></i>
-                    <p>{cronica.views}</p>
-                  </div>
-                  <div className="cronica-icons-content">
-                    <i className="fa-solid fa-heart"></i>
-                    <p>{cronica.likes.length}</p>
-                  </div>
-                  <div className="cronica-icons-content">
-                    <i className="fa-regular fa-comment"></i>
-                    <p>{cronica.commentCount}</p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => incrementViews(cronica._id)}
-                  className="cronica-read-btn"
-                >
-                  Leer más
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      {/* ── Años anteriores ── */}
+      {previous.length > 0 && (
+        <section className="crh-past">
+          <header>
+            <h2>Años anteriores</h2>
+            <p>
+              {plural(previous.length, "crónica", "crónicas")} para volver a
+              vivir
+            </p>
+          </header>
+          <ol className="crh-timeline">
+            {previous.map((cronica) => (
+              <TimelineItem key={cronica._id} cronica={cronica} />
+            ))}
+          </ol>
+        </section>
+      )}
     </div>
   );
 };

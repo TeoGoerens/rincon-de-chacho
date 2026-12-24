@@ -14,6 +14,7 @@
   --primary-font: "Roboto", sans-serif;
   --secondary-font: "Poppins", sans-serif;
   --accent-font: "Protest Strike", sans-serif;
+  --display-font: "Urbanist", var(--secondary-font);
 
   /* ── Colores de sección ── */
   --color-home:     #94a3b8;
@@ -30,10 +31,22 @@
   --color-prode-bg:     rgba(249, 115, 22, 0.12);
   --color-prode-border: rgba(249, 115, 22, 0.45);
 
+  /* Acentos de Crónicas sobre dark: el rojo pleno no llega a 7:1 como texto,
+     -soft es su versión tipográfica (AAA sobre #0a0a0a y #111) */
+  --color-cronicas-soft:   #ff9aa2;
+  --color-cronicas-bg:     rgba(230, 57, 70, 0.12);
+  --color-cronicas-border: rgba(230, 57, 70, 0.45);
+
   /* ── Fondos oscuros ── */
   --bg-deep:        #0a0a0a;
   --bg-panel:       #0d0d0d;
   --bg-card-dark:   #111111;
+  --bg-hover-dark:  rgba(255, 255, 255, 0.05);
+
+  /* ── Bordes sobre fondos oscuros ── */
+  --border-subtle:  rgba(255, 255, 255, 0.07);
+  --border-soft:    rgba(255, 255, 255, 0.14);
+  --border-teal:    rgba(168, 218, 220, 0.4);
 
   /* ── Tipografía sobre fondos oscuros ── */
   --text-bright:       #e8e8e8;
@@ -62,6 +75,7 @@
   --text-md:   1rem;      /* base */
   --text-lg:   1.4rem;    /* títulos de card, títulos de form */
   --text-xl:   1.75rem;   /* títulos de sección medianos */
+  --text-read: 1.09rem;   /* cuerpo de lectura larga (crónicas) */
 
   /* ── Letter spacing ── */
   --ls-tight:    0.02em;  /* títulos, nombres */
@@ -122,6 +136,7 @@
   /* ── Overlays (modales de confirmación, spinners) ── */
   --overlay-bg: rgba(0, 0, 0, 0.65);
   --z-overlay:  2000;
+  --overlay-photo: rgba(5, 5, 5, 0.96);  /* visor de fotos a pantalla completa */
 }
 
 * {

@@ -1,63 +1,131 @@
-.cronica-index-container {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
+/* ═══════════════════════════════════════════════════════════
+   LISTADO DE CRÓNICAS (Admin)  —  El Rincón de Chacho
+   Prefijo: aci
+   ═══════════════════════════════════════════════════════════ */
 
-.cronica-index-head {
-  width: 100%;
+.aci { max-width: 1100px; margin-inline: auto; }
+
+.aci-header {
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.aci-header h1 {
+  font-family: var(--display-font);
+  font-size: var(--text-xl);
+  font-weight: var(--fw-bold);
+  color: var(--text-bright);
+}
+.aci-header p, .aci .aci-state {
+  font-family: var(--secondary-font);
+  font-size: var(--text-sm);
+  color: var(--text-body-dark);
+}
+.aci .aci-state { padding: var(--space-2xl) var(--space-md); text-align: center; }
+
+.aci .aci-create {
+  display: inline-flex;
   align-items: center;
+  gap: var(--space-xs);
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--third-color);
+  font-family: var(--secondary-font);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--bg-deep);
+  transition: background var(--transition-base);
 }
+.aci .aci-create i { color: var(--bg-deep); }
+.aci .aci-create:hover { background: var(--text-bright); }
 
-.cronica-index-head a {
-  display: flex;
+.aci-list {
+  list-style: none;
+  padding: 0;
+  background: var(--bg-card-dark);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+}
+.aci-row {
+  display: grid;
+  grid-template-columns: 4rem 88px minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  background-color: var(--primary-color);
-  padding-block: 0.3rem;
-  padding-inline: 0.5rem;
-  border-radius: 5px;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.aci-row:last-child { border-bottom: none; }
+
+.aci-row .aci-year {
+  font-family: var(--display-font);
+  font-size: var(--text-lg);
+  font-weight: var(--fw-extrabold);
+  color: var(--text-bright);
+}
+.aci-row > img, .aci-no-image {
+  width: 88px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+}
+.aci-no-image { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border-soft); }
+.aci-no-image i { color: var(--text-muted-dark); }
+
+.aci-info h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--display-font);
+  font-size: var(--text-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-bright);
+}
+.aci-info p {
+  font-family: var(--secondary-font);
+  font-size: var(--text-xs);
+  color: var(--text-muted-dark);
 }
 
-.cronica-index-head a i,
-.cronica-index-head a p {
-  color: white;
-}
-
-.cronica-index-content {
-  margin-top: 2.5rem;
-}
-
-.cronica-index-content table {
-  background-color: white;
-  border-radius: 0px;
-  font-size: 0.8rem;
-  width: 100%;
-}
-
-.cronica-index-content table thead {
-  border-bottom: 2px solid black;
-  background-color: rgb(240, 240, 240);
-}
-
-.cronica-index-content table tbody tr:not(:last-child) {
-  border-bottom: 1px solid black;
-}
-
-.cronica-index-content table .cronica-index-table-actions {
-  display: flex;
-  justify-content: space-around;
+.aci .aci-badge {
+  display: inline-flex;
   align-items: center;
+  gap: var(--space-2xs);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-family: var(--secondary-font);
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+}
+.aci .aci-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+.aci .aci-badge--draft { background: var(--status-yellow-bg); color: var(--status-yellow); }
+.aci .aci-badge--published { background: var(--status-green-bg); color: var(--status-green); }
+
+.aci-actions { display: flex; align-items: center; }
+
+@media (max-width: 768px) {
+  .aci-row {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-areas: "image info info" "year badge actions";
+    gap: var(--space-xs) var(--space-sm);
+  }
+  .aci-row > img, .aci-no-image { grid-area: image; width: 72px; height: 50px; }
+  .aci-info { grid-area: info; }
+  .aci-row .aci-year { grid-area: year; font-size: var(--text-md); }
+  .aci .aci-badge { grid-area: badge; justify-self: start; }
+  .aci-actions { grid-area: actions; }
 }
 
-.cronica-index-content table .cronica-index-table-actions a i {
-  font-size: 1rem;
-  color: orange;
-}
-
-.cronica-index-content table .cronica-index-table-actions button i {
-  font-size: 1rem;
+@media (max-width: 600px) {
+  .aci .aci-create { width: 100%; justify-content: center; }
 }

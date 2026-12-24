@@ -1,4 +1,4 @@
-/* Plantilla unificada de los mails del Prode — mismo diseño que los mails de
+/* Plantilla unificada de los mails del Prode y de Crónicas — mismo diseño que los mails de
    Chachos y reset de contraseña: tablas anidadas email-safe (Outlook no
    soporta flexbox/grid), colores hardcodeados en hex (las CSS variables de
    App.css no existen en el contexto de un cliente de mail), bgcolor como
@@ -38,7 +38,17 @@ export const formatDeadlineForEmail = (date) => {
   return `${EMAIL_WEEKDAYS[weekdayEn]} ${dayMonth} a las ${time} hs`;
 };
 
+/* Para textos escritos por usuarios que se incrustan en un mail */
+export const escapeHtml = (text) =>
+  String(text ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
 export const buildProdeEmailHTML = ({
+  section = "Prode",
+  footerReason = "Recib&iacute;s este mail porque particip&aacute;s del Prode en elrincondechacho.com",
   iconHtml,
   title,
   bodyHtml,
@@ -90,7 +100,7 @@ export const buildProdeEmailHTML = ({
             <!-- Body -->
             <tr>
               <td align="center" style="padding:18px 28px 6px;">
-                <p style="margin:0 0 6px; font-family:'Poppins',Arial,sans-serif; font-size:12px; letter-spacing:0.18em; color:#98a8b8; text-transform:uppercase;">Prode</p>
+                <p style="margin:0 0 6px; font-family:'Poppins',Arial,sans-serif; font-size:12px; letter-spacing:0.18em; color:#98a8b8; text-transform:uppercase;">${section}</p>
                 <h1 style="margin:0 0 14px; font-family:'Poppins',Arial,sans-serif; font-size:23px; font-weight:700; color:#e8e8e8;">${title}</h1>
                 <p style="margin:0; font-family:Roboto,Arial,sans-serif; font-size:15px; line-height:1.65; color:#c0cdd8; max-width:360px;">
                   ${bodyHtml}
@@ -123,7 +133,7 @@ export const buildProdeEmailHTML = ({
               <td align="center" style="padding:18px 28px 28px;">
                 <p style="margin:0 0 6px; font-family:'Poppins',Arial,sans-serif; font-size:10px; letter-spacing:0.25em; color:#5d7a87; text-transform:uppercase;">amigos &middot; f&uacute;tbol &middot; apuestas &middot; memoria</p>
                 <p style="margin:0; font-family:Roboto,Arial,sans-serif; font-size:11px; color:#4a5a6a;">
-                  Recib&iacute;s este mail porque particip&aacute;s del Prode en elrincondechacho.com
+                  ${footerReason}
                 </p>
               </td>
             </tr>

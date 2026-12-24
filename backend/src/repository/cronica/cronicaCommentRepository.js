@@ -1,10 +1,12 @@
 import CronicaComment from "../../dao/models/cronicas/cronicaCommentModel.js";
 import Cronica from "../../dao/models/cronicas/cronicaModel.js";
 
-// Importar el helper para mandar correos
-import { sendBulkEmail } from "../../helpers/sendBulkEmail.js";
+import { notifyComment } from "../../helpers/cronicaCommentEmails.js";
 
 import baseRepository from "../baseRepository.js";
+
+/* El corazón usa el campo de los "Me gusta" de siempre: así se conservan */
+const REACTION_FIELDS = { laugh: "laughs", heart: "likes", clap: "claps" };
 
 export default class CronicaCommentRepository extends baseRepository {
   constructor() {
@@ -16,19 +18,20 @@ export default class CronicaCommentRepository extends baseRepository {
       const commentsByCronica = await CronicaComment.find({
         cronicaId: cronicaId,
       })
-        .populate("userId", "first_name last_name profile_picture email")
+        .select("-dislikes -replies.dislikes")
+        .populate("userId", "first_name last_name profile_picture")
         .populate(
           "replies.userId",
-          "first_name last_name profile_picture email"
+          "first_name last_name profile_picture"
         )
         .sort({ date: -1 });
       if (!commentsByCronica) {
         throw new Error(`The requested cronica has no associated comments`);
       }
 
-      // Ordenar las replies de cada comentario por fecha descendente
+      // Las respuestas se leen como una charla: de la más vieja a la más nueva
       commentsByCronica.forEach((comment) => {
-        comment.replies.sort((a, b) => b.date - a.date);
+        comment.replies.sort((a, b) => a.date - b.date);
       });
 
       return commentsByCronica;
@@ -45,9 +48,21 @@ export default class CronicaCommentRepository extends baseRepository {
         throw new Error(`The requested cronica was not found`);
       }
 
-      const newComment = new CronicaComment({ userId, cronicaId, comment });
+      const newComment = new CronicaComment({
+        userId,
+        cronicaId,
+        comment,
+      });
 
       const savedComment = await newComment.save();
+
+      // No se espera: el comentario ya está guardado y el aviso nunca lanza
+      notifyComment({
+        commentId: savedComment._id,
+        senderId: userId,
+        text: comment,
+        isReply: false,
+      });
 
       return savedComment;
     } catch (error) {
@@ -55,60 +70,36 @@ export default class CronicaCommentRepository extends baseRepository {
     }
   };
 
-  updateCommentLike = async (userId, commentId) => {
-    try {
-      const comment = await CronicaComment.findById(commentId);
+  /* Una reacción por persona: elegir otra reemplaza la anterior y repetir la
+     misma la saca. Vale para un comentario o, con replyId, una respuesta. */
+  toggleReaction = async (userId, { commentId, replyId, reaction }) => {
+    const field = REACTION_FIELDS[reaction];
+    if (!field) throw new Error("La reacción no es válida");
 
-      if (!comment) {
-        throw new Error(`The requested comment was not found`);
-      }
+    const comment = await CronicaComment.findById(commentId);
+    const target = replyId ? comment?.replies.id(replyId) : comment;
+    if (!target) throw new Error("El comentario ya no existe");
+    const hadIt = target[field].some((id) => id.toString() === userId);
 
-      if (!comment.likes.includes(userId)) {
-        comment.likes.push(userId);
-      } else {
-        comment.likes = comment.likes.filter((id) => id.toString() !== userId);
-      }
-
-      if (comment.dislikes.includes(userId)) {
-        comment.dislikes = comment.dislikes.filter(
-          (id) => id.toString() !== userId
-        );
-      }
-
-      const updatedComment = await comment.save();
-
-      return updatedComment;
-    } catch (error) {
-      throw error;
+    // Se modifica solo a este usuario: dos reacciones simultáneas no se pisan
+    const prefix = replyId ? "replies.$[reply]." : "";
+    const options = replyId
+      ? { arrayFilters: [{ "reply._id": target._id }] }
+      : {};
+    const paths = Object.values(REACTION_FIELDS).map((f) => prefix + f);
+    await CronicaComment.updateOne(
+      { _id: commentId },
+      { $pull: Object.fromEntries(paths.map((path) => [path, userId])) },
+      options,
+    );
+    if (!hadIt) {
+      await CronicaComment.updateOne(
+        { _id: commentId },
+        { $addToSet: { [prefix + field]: userId } },
+        options,
+      );
     }
-  };
-
-  updateCommentDislike = async (userId, commentId) => {
-    try {
-      const comment = await CronicaComment.findById(commentId);
-
-      if (!comment) {
-        throw new Error(`The requested comment was not found`);
-      }
-
-      if (!comment.dislikes.includes(userId)) {
-        comment.dislikes.push(userId);
-      } else {
-        comment.dislikes = comment.dislikes.filter(
-          (id) => id.toString() !== userId
-        );
-      }
-
-      if (comment.likes.includes(userId)) {
-        comment.likes = comment.likes.filter((id) => id.toString() !== userId);
-      }
-
-      const updatedComment = await comment.save();
-
-      return updatedComment;
-    } catch (error) {
-      throw error;
-    }
+    return { reaction: hadIt ? null : reaction };
   };
 
   updateCommentOnCronica = async (userId, commentId, comment) => {
@@ -159,45 +150,24 @@ export default class CronicaCommentRepository extends baseRepository {
   createReplyOnAComment = async (userId, commentId, reply) => {
     try {
       // Verificar si el comentario original existe
-      const commentExists = await CronicaComment.findById(commentId).populate(
-        "userId",
-        "email first_name"
-      );
+      const commentExists = await CronicaComment.findById(commentId);
 
       if (!commentExists) {
         throw new Error(`The requested comment was not found`);
       }
 
       // Agregar la respuesta al comentario
-      commentExists.replies.push({ userId: userId, reply: reply });
+      commentExists.replies.push({
+        userId: userId,
+        reply: reply,
+      });
 
       // Guardar la actualización del comentario
       const updatedComment = await commentExists.save();
 
-      // Enviar correo al autor del comentario original
-      if (commentExists.userId && commentExists.userId.email) {
-        await sendBulkEmail({
-          recipients: [
-            {
-              name: commentExists.userId.first_name,
-              email: commentExists.userId.email,
-            },
-          ],
-          subject: "Tu comentario ha recibido una respuesta",
-          generateHTML: (recipient) => `
-          <h1>¡Hola ${recipient.name}!</h1>
-          <p>Tu comentario ha recibido una nueva respuesta:</p>
-          <blockquote><em>${reply}</em></blockquote>
-          <p>Andá a verlo directamente en la página y reaccioná:</p>
-          <br> 
-          <a 
-            href="https://elrincondechacho.com/cronicas/${commentExists.cronicaId}" 
-          >
-            Ver Respuesta
-          </a>
-          `,
-        });
-      }
+      // Avisar a los administradores y a los que participan del hilo. No se espera: la respuesta ya
+      // está guardada y el aviso nunca lanza
+      notifyComment({ commentId, senderId: userId, text: reply, isReply: true });
 
       return updatedComment;
     } catch (error) {
@@ -229,90 +199,6 @@ export default class CronicaCommentRepository extends baseRepository {
       }
 
       replyExists.reply = reply;
-
-      const updatedComment = await commentExists.save();
-
-      return updatedComment;
-    } catch (error) {
-      throw error;
-    }
-  };
-
-  updateReplyLike = async (userId, commentId, replyId) => {
-    try {
-      // Verificar si el comment existe
-      const commentExists = await CronicaComment.findById(commentId);
-
-      if (!commentExists) {
-        throw new Error(`The requested comment was not found`);
-      }
-
-      // Verificar si la reply existe
-      const replyExists = commentExists.replies.find((reply) =>
-        reply._id.equals(replyId)
-      );
-
-      if (!replyExists) {
-        throw new Error(`The requested reply was not found`);
-      }
-
-      // Verificar si el userId ya esta incluido en el array de dislikes y quitarlo
-      if (replyExists.dislikes.includes(userId)) {
-        replyExists.dislikes = replyExists.dislikes.filter(
-          (id) => id.toString() !== userId
-        );
-      }
-
-      // Verificar si el userId ya pertenece al array likes y hacer toggle segun corresponda
-      if (!replyExists.likes.includes(userId)) {
-        replyExists.likes.push(userId);
-      } else {
-        replyExists.likes = replyExists.likes.filter(
-          (id) => id.toString() !== userId
-        );
-      }
-
-      const updatedComment = await commentExists.save();
-
-      return updatedComment;
-    } catch (error) {
-      throw error;
-    }
-  };
-
-  updateReplyDislike = async (userId, commentId, replyId) => {
-    try {
-      // Verificar si el comment existe
-      const commentExists = await CronicaComment.findById(commentId);
-
-      if (!commentExists) {
-        throw new Error(`The requested comment was not found`);
-      }
-
-      // Verificar si la reply existe
-      const replyExists = commentExists.replies.find((reply) =>
-        reply._id.equals(replyId)
-      );
-
-      if (!replyExists) {
-        throw new Error(`The requested reply was not found`);
-      }
-
-      // Verificar si el userId ya esta incluido en el array de likes y quitarlo
-      if (replyExists.likes.includes(userId)) {
-        replyExists.likes = replyExists.likes.filter(
-          (id) => id.toString() !== userId
-        );
-      }
-
-      // Verificar si el userId ya pertenece al array dislikes y hacer toggle segun corresponda
-      if (!replyExists.dislikes.includes(userId)) {
-        replyExists.dislikes.push(userId);
-      } else {
-        replyExists.dislikes = replyExists.dislikes.filter(
-          (id) => id.toString() !== userId
-        );
-      }
 
       const updatedComment = await commentExists.save();
 

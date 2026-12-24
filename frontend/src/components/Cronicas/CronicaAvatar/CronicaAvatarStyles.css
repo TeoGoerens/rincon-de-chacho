@@ -1,0 +1,17 @@
+/* Avatar de Crónicas. El tamaño lo define quien lo usa con --cru-size.
+   La clase va repetida para ganarle al color global de App.css. */
+.cru-avatar.cru-avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cru-size, 40px);
+  height: var(--cru-size, 40px);
+  object-fit: cover;
+  border-radius: var(--radius-full);
+  background: var(--avatar-gradient);
+  font-family: var(--display-font);
+  font-size: calc(var(--cru-size, 40px) * 0.42);
+  font-weight: var(--fw-extrabold);
+  color: var(--bg-deep);
+}

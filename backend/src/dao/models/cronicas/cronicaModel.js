@@ -1,83 +1,58 @@
 import mongoose from "mongoose";
 
+/* Un borrador puede estar incompleto; lo publicado, no. */
+const requiredIfPublished = function () {
+  return this.status !== "draft";
+};
+
+const mediaSchema = {
+  url: { type: String, required: true },
+  caption: { type: String, default: "" },
+};
+
 const cronicaSchema = new mongoose.Schema(
   {
-    title: {
+    title: { type: String, required: requiredIfPublished },
+    subtitle: { type: String, required: requiredIfPublished },
+    year: { type: Number, required: requiredIfPublished },
+
+    /* El default DEBE ser "published": las crónicas anteriores a este campo
+       no lo tienen guardado y Mongoose les aplica el default al leerlas. */
+    status: {
       type: String,
-      required: true,
+      enum: ["draft", "published"],
+      default: "published",
     },
-    subtitle: {
+    publishedDate: { type: Date, default: Date.now },
+
+    heroImage: { type: String, required: requiredIfPublished },
+    /* Punto vertical de la portada que nunca se recorta (0 arriba, 100 abajo) */
+    heroFocusY: { type: Number, min: 0, max: 100, default: 50 },
+
+    body: { type: String, required: requiredIfPublished },
+    /* Con qué editor se escribió el body. El default "quill" identifica a
+       las crónicas históricas, que no tienen este campo guardado. */
+    bodyFormat: {
       type: String,
-      required: true,
+      enum: ["quill", "tiptap"],
+      default: "quill",
     },
-    year: {
-      type: Number,
-      required: true,
-    },
-    publishedDate: {
-      type: Date,
-      default: Date.now,
-    },
-    heroImage: {
-      type: String, // URL de la imagen almacenada en AWS S3
-      required: true,
-    },
-    body: {
-      type: String,
-      required: true,
-    },
-    views: {
-      type: Number,
-      default: 0,
-    },
-    likes: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User", // Usuarios que dieron like
-      },
-    ],
-    images: [
-      {
-        url: {
-          type: String, // URL de la imagen
-          required: true,
-        },
-        caption: {
-          type: String, // Epígrafe de la imagen
-          required: true,
-        },
-      },
-    ],
-    audios: [
-      {
-        url: {
-          type: String, // URL del audio
-          required: true,
-        },
-        caption: {
-          type: String, // Epígrafe del audio
-          required: true,
-        },
-      },
-    ],
-    videos: [
-      {
-        url: {
-          type: String, // URL del video
-          required: true,
-        },
-        caption: {
-          type: String, // Epígrafe del video
-          required: true,
-        },
-      },
-    ],
+    /* Copia intacta del texto histórico, guardada la primera vez que una
+       crónica vieja se edita con el editor nuevo. */
+    legacyBody: { type: String, default: null },
+
+    views: { type: Number, default: 0 },
+    likes: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+
+    images: [mediaSchema],
+    audios: [mediaSchema],
+    videos: [mediaSchema],
   },
   {
     toJSON: { virtuals: true },
     toObject: { virtuals: true },
     timestamps: true,
-  }
+  },
 );
 
 const Cronica = mongoose.model("Cronica", cronicaSchema);

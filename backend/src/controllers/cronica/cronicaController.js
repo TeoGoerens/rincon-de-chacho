@@ -1,128 +1,78 @@
 import CronicaRepository from "../../repository/cronica/cronicaRepository.js";
+import {
+  initUpload,
+  uploadPart,
+  completeUpload,
+  abortUpload,
+} from "../../helpers/cronicaStorage.js";
+
 const repository = new CronicaRepository();
 
+/* Envuelve cada acción: responde { message, ...datos } y deriva los errores */
+const action = (message, handler) => async (req, res, next) => {
+  try {
+    const data = await handler(req);
+    res.status(200).json({ message, ...data });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export default class CronicaController {
-  // ---------- GET CRONICA BY ID ----------
-  getCronicaById = async (req, res, next) => {
-    try {
-      const cronicaId = req.params.id;
-      const cronica = await repository.getCronicaById(cronicaId);
+  // ---------- LECTURA ----------
+  getAllCronicas = action("Crónicas obtenidas", async () => ({
+    cronicas: await repository.getAllCronicas(),
+  }));
 
-      res.status(200).json({
-        message: `Cronica with id ${cronicaId} has been properly retrieved`,
-        cronica,
-      });
-    } catch (error) {
-      console.error("Error en getCronicaById:", error);
-      next(error);
-    }
-  };
+  getAllCronicasAdmin = action("Crónicas obtenidas", async () => ({
+    cronicas: await repository.getAllCronicasAdmin(),
+  }));
 
-  // ---------- GET ALL CRONICAS ----------
-  getAllCronicas = async (req, res, next) => {
-    try {
-      const cronicas = await repository.getAllCronicas();
+  getCronicaById = action("Crónica obtenida", async (req) => ({
+    cronica: await repository.getCronicaById(req.params.id, req.user.id),
+  }));
 
-      res.status(200).json({
-        message: "All cronicas have been properly retrieved",
-        cronicas,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
+  // ---------- ESCRITURA (ADMIN) ----------
+  createCronica = action("Borrador creado", async (req) => ({
+    cronica: await repository.createCronica(req.body),
+  }));
 
-  // ---------- CREATE CRONICA ----------
-  createCronica = async (req, res, next) => {
-    try {
-      const cronicaBody = req.body;
-      const cronicaFiles = req.files;
+  updateCronicaById = action("Crónica guardada", async (req) => ({
+    cronica: await repository.updateCronicaById(req.params.id, req.body),
+  }));
 
-      const cronicaLoaded = await repository.createCronica(
-        cronicaBody,
-        cronicaFiles
-      );
+  publishCronica = action("Crónica publicada", async (req) =>
+    repository.publishCronica(req.params.id, req.body.notify !== false),
+  );
 
-      res.status(200).json({
-        message: "La crónica ha sido creada exitosamente",
-        cronicaLoaded,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
+  restoreLegacyBody = action("Texto original restaurado", async (req) => ({
+    cronica: await repository.restoreLegacyBody(req.params.id),
+  }));
 
-  // ---------- UPDATE CRONICA BY ID ----------
-  updateCronicaById = async (req, res, next) => {
-    try {
-      const cronicaId = req.params.id;
-      const cronicaBody = req.body;
-      const cronicaFiles = req.files;
+  deleteCronicaById = action("Crónica eliminada", async (req) => ({
+    cronicaDeleted: await repository.deleteCronicaById(req.params.id),
+  }));
 
-      const cronicaUpdated = await repository.updateCronicaById(
-        cronicaId,
-        cronicaBody,
-        cronicaFiles
-      );
+  // ---------- SUBIDA DE ARCHIVOS POR PARTES (ADMIN) ----------
+  initUpload = action("Subida iniciada", (req) => initUpload(req.body));
 
-      res.status(200).json({
-        message: `La crónica ha sido actualizada correctamente`,
-        cronicaUpdated,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
+  uploadPart = action("Parte recibida", (req) =>
+    uploadPart({ ...req.query, body: req.body }),
+  );
 
-  // ---------- UPDATE CRONICA LIKES ----------
-  updateCronicaLikesById = async (req, res, next) => {
-    try {
-      const cronicaId = req.params.id;
-      const userId = req.user.id;
+  completeUpload = action("Archivo subido", (req) => completeUpload(req.body));
 
-      const cronicaUpdated = await repository.updateCronicaLikesById(
-        cronicaId,
-        userId
-      );
+  abortUpload = action("Subida cancelada", (req) => abortUpload(req.body));
 
-      res.status(200).json({
-        message: `Likes have been updated on cronica with id ${cronicaId}`,
-        cronicaUpdated,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
+  // ---------- INTERACCIÓN ----------
+  updateCronicaLikesById = action("Me gusta actualizado", async (req) => ({
+    cronicaUpdated: await repository.updateCronicaLikesById(
+      req.params.id,
+      req.user.id,
+    ),
+  }));
 
-  // ---------- UPDATE CRONICA VIEWS ----------
-  updateCronicaViewsById = async (req, res, next) => {
-    try {
-      const cronicaId = req.params.id;
-
-      const cronicaUpdated = await repository.updateCronicaViewsById(cronicaId);
-
-      res.status(200).json({
-        message: `Cronica with id ${cronicaId} has increased views by 1`,
-        cronicaUpdated,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
-
-  // ---------- DELETE TOURNAMENT ----------
-  deleteCronicaById = async (req, res, next) => {
-    try {
-      const cronicaId = req.params.id;
-
-      const cronicaDeleted = await repository.deleteCronicaById(cronicaId);
-
-      res.status(200).json({
-        message: `Cronica with id ${cronicaId} has been properly deleted`,
-        cronicaDeleted,
-      });
-    } catch (error) {
-      next(error);
-    }
-  };
+  updateCronicaViewsById = action("Vista registrada", async (req) => ({
+    cronicaUpdated: await repository.updateCronicaViewsById(req.params.id),
+  }));
 }

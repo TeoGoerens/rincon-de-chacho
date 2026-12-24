@@ -1,0 +1,56 @@
+/* ═══════════════════════════════════════════════════════════
+   CRÓNICAS: ME GUSTA  —  El Rincón de Chacho
+   Prefijo: crk-
+   ═══════════════════════════════════════════════════════════ */
+
+.crk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-card-dark);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  transition: border-color var(--transition-base), background var(--transition-base);
+}
+.crk-btn:hover { border-color: var(--color-cronicas-border); }
+.crk-btn > div, .crk-btn > b {
+  font-family: var(--secondary-font);
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text-bright);
+}
+.crk-btn > i { color: var(--color-cronicas-soft); }
+.crk-btn.is-liked { border-color: var(--color-cronicas-border); }
+.crk-btn.is-liked:not(.crk-btn--compact) { background: var(--color-cronicas-bg); }
+.crk-btn.is-liked > i { color: var(--color-cronicas); }
+
+/* En la portada: 44px de alto, como el avatar del autor */
+.crk-btn--compact { height: 44px; padding: 0 1rem; margin-left: var(--space-xs); }
+
+.crk-by {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  max-width: 560px;
+  margin-top: var(--space-xs);
+}
+.crk-avatars { --cru-size: 32px; display: flex; }
+.crk-avatars > * { border: 2px solid var(--bg-deep); }
+.crk-avatars > * + * { margin-left: calc(-1 * var(--space-xs)); }
+.crk-by p {
+  font-family: var(--secondary-font);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-body-dark);
+}
+.crk-by p button {
+  padding: var(--space-2xs);
+  font-family: var(--secondary-font);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--third-color);
+}

@@ -13,15 +13,13 @@ const replySchema = new mongoose.Schema({
   likes: [
     {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User", // Usuarios que dieron like
+      ref: "User", // Usuarios que dieron corazón (antes, "Me gusta")
     },
   ],
-  dislikes: [
-    {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User", // Usuarios que dieron dislike
-    },
-  ],
+  laughs: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+  claps: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+  // Votos del viejo "No me gusta": se conservan, pero ya no se usan
+  dislikes: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
   date: {
     type: Date,
     default: Date.now, // Fecha de la respuesta
@@ -46,15 +44,13 @@ const commentSchema = new mongoose.Schema({
   likes: [
     {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User", // Usuarios que dieron like
+      ref: "User", // Usuarios que dieron corazón (antes, "Me gusta")
     },
   ],
-  dislikes: [
-    {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User", // Usuarios que dieron dislike
-    },
-  ],
+  laughs: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+  claps: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+  // Votos del viejo "No me gusta": se conservan, pero ya no se usan
+  dislikes: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
   replies: [replySchema], // Respuestas al comentario
   date: {
     type: Date,

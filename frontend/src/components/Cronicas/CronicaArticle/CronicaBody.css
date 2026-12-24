@@ -1,0 +1,225 @@
+/* ═══════════════════════════════════════════════════════════
+   TEXTO DE LA CRÓNICA  —  El Rincón de Chacho
+   Prefijo: crb-
+   Lo comparten la página pública, la vista previa y el editor: lo que se
+   escribe se ve igual a como se publica. Cubre los dos formatos guardados
+   (editor actual y clases ql-* del editor anterior).
+   ═══════════════════════════════════════════════════════════ */
+
+.crb {
+  font-size: var(--text-read);
+  line-height: 1.8;
+  color: var(--text-body-dark);
+  overflow-wrap: break-word;
+}
+
+/* App.css resetea color y fuente en CADA elemento: acá vuelven a heredar */
+.crb * {
+  color: inherit;
+  font-family: inherit;
+}
+
+/* Todo respeta la columna de lectura; las fotos anchas se salen de ella */
+.crb > * {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.crb > * + * { margin-top: 1.35em; }
+
+.crb strong { color: var(--text-bright); font-weight: var(--fw-bold); }
+.crb em { font-style: italic; }
+
+.crb a {
+  color: var(--third-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: inherit;
+}
+.crb a span { font-size: inherit; }
+
+.crb mark {
+  background: var(--status-teal-bg-strong);
+  color: var(--text-bright);
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius-xs);
+}
+
+.crb sub, .crb sup { font-size: 0.72em; line-height: 0; }
+
+/* ── Títulos ── */
+.crb h1, .crb h2, .crb h3, .crb h4, .crb h5, .crb h6 {
+  font-family: var(--display-font);
+  color: var(--text-bright);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.crb h1, .crb h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.crb h3 { font-size: clamp(1.25rem, 3vw, 1.45rem); }
+.crb h4, .crb h5, .crb h6 { font-size: 1.1rem; }
+.crb > * + h1, .crb > * + h2 { margin-top: 2em; }
+.crb > * + h3 { margin-top: 1.7em; }
+
+.crb h1::before, .crb h2::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-bottom: 0.55em;
+  border-radius: var(--radius-full);
+  background: var(--color-cronicas);
+}
+.crb h1[style*="center"]::before, .crb h2[style*="center"]::before,
+.crb h1.ql-align-center::before, .crb h2.ql-align-center::before { margin-inline: auto; }
+
+/* ── Listas ── */
+.crb ul, .crb ol { padding-left: 1.5em; }
+.crb li + li, .crb li > ul, .crb li > ol { margin-top: 0.45em; }
+.crb li::marker { color: var(--color-cronicas-soft); }
+
+/* ── Cita destacada ── */
+.crb blockquote {
+  max-width: 760px;
+  padding: 0.4em 0 0.4em 1.1em;
+  border-left: 3px solid var(--color-cronicas);
+  font-family: var(--display-font);
+  font-size: clamp(1.35rem, 3.6vw, 1.8rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  color: var(--text-bright);
+}
+.crb > * + blockquote, .crb > blockquote + * { margin-top: 1.9rem; }
+.crb blockquote > * + * { margin-top: 0.5em; }
+
+/* ── Recuadro ── */
+.crb aside {
+  padding: var(--space-md) 1.5rem;
+  background: var(--bg-card-dark);
+  border: 1px solid var(--border-teal);
+  border-radius: var(--radius-xl);
+  font-size: 0.95em;
+  line-height: 1.7;
+}
+.crb aside > * + * { margin-top: 0.7em; }
+
+/* ── Pausa entre escenas ── */
+.crb hr {
+  border: none;
+  height: 1.5rem;
+  text-align: center;
+  line-height: 1.5rem;
+}
+.crb hr::before {
+  content: "•   •   •";
+  white-space: pre;
+  color: var(--color-cronicas-soft);
+}
+.crb > * + hr, .crb > hr + * { margin-top: 2.2rem; }
+
+/* ── Fotos, videos y audios ── */
+.crb figure { margin-inline: auto; }
+.crb > * + figure, .crb > figure + * { margin-top: 2.4rem; }
+.crb figure[data-size="wide"] { max-width: 1040px; }
+.crb figure[data-size="full"] { max-width: none; }
+
+.crb img, .crb video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+.crb figure > img, .crb figure > video { width: 100%; }
+/* Una foto vertical no puede ocupar más que la pantalla */
+.crb figure > img, .crb figure > video { max-height: 88vh; object-fit: contain; }
+.crb figure > video { background: var(--bg-panel); }
+.crb figure[data-size="full"] > img { border-radius: 0; object-fit: cover; }
+.crb figure > audio { display: block; width: 100%; color-scheme: dark; }
+
+.crb figure > iframe, .crb iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: var(--radius-lg);
+}
+
+.crb figcaption {
+  margin-top: 0.75rem;
+  padding-inline: var(--space-xs);
+  text-align: center;
+  font-family: var(--secondary-font);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-muted-dark);
+}
+
+/* ── Mosaico ── */
+.crb figure[data-type="cb-mosaic"] > div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.crb figure[data-type="cb-mosaic"] img {
+  grid-column: span 2;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.crb figure[data-count="2"] img, .crb figure[data-count="4"] img { grid-column: span 3; }
+.crb figure[data-count="2"] img, .crb figure[data-count="4"] img { aspect-ratio: 4 / 3; }
+.crb figure[data-count="5"] img:nth-child(-n + 2) { grid-column: span 3; aspect-ratio: 4 / 3; }
+.crb figure[data-count="7"] img:first-child { grid-column: span 6; aspect-ratio: 2 / 1; }
+.crb figure[data-count="8"] img:nth-child(-n + 2) { grid-column: span 3; aspect-ratio: 4 / 3; }
+.crb figure[data-count="1"] img { grid-column: span 6; aspect-ratio: auto; }
+
+/* ── Primera letra: solo en textos del editor actual ── */
+.crb--opening > p:first-child:not([style*="text-align"])::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--display-font);
+  font-size: 3.6em;
+  font-weight: var(--fw-black);
+  line-height: 0.8;
+  color: var(--color-cronicas-soft);
+}
+
+/* ── Compatibilidad con el editor anterior (Quill) ── */
+.crb .ql-align-center { text-align: center; }
+.crb .ql-align-right { text-align: right; }
+.crb .ql-align-justify { text-align: justify; }
+.crb .ql-font-serif { font-family: Georgia, "Times New Roman", serif; }
+.crb .ql-font-monospace { font-family: Monaco, "Courier New", monospace; }
+.crb .ql-size-small { font-size: 0.85em; }
+.crb .ql-size-large { font-size: 1.3em; line-height: 1.5; }
+.crb .ql-size-huge { font-size: 1.8em; line-height: 1.35; }
+.crb pre { white-space: pre-wrap; font-family: Monaco, "Courier New", monospace; font-size: 0.9em; }
+.crb .ql-indent-1 { padding-left: 1.5em; }
+.crb .ql-indent-2 { padding-left: 3em; }
+.crb .ql-indent-3 { padding-left: 4.5em; }
+.crb .ql-indent-4 { padding-left: 6em; }
+.crb .ql-indent-5 { padding-left: 7.5em; }
+.crb .ql-indent-6 { padding-left: 9em; }
+.crb .ql-indent-7 { padding-left: 10.5em; }
+.crb .ql-indent-8 { padding-left: 12em; }
+/* Las listas indentadas de Quill son planas: el sangrado va por fuera */
+.crb li[class*="ql-indent"] { padding-left: 0; }
+.crb li.ql-indent-1 { margin-left: 1.5em; }
+.crb li.ql-indent-2 { margin-left: 3em; }
+.crb li.ql-indent-3 { margin-left: 4.5em; }
+.crb li.ql-indent-4, .crb li.ql-indent-5, .crb li.ql-indent-6,
+.crb li.ql-indent-7, .crb li.ql-indent-8 { margin-left: 6em; }
+.crb p > img { margin-inline: auto; }
+.crb .crb-legacy-mark {
+  background: var(--status-teal-bg-strong);
+  color: var(--text-bright);
+  border-radius: var(--radius-xs);
+}
+/* Los "enter" vacíos separaban párrafos; ahora ya hay aire entre ellos */
+.crb--legacy > p:has(> br:only-child) { display: none; }
+
+@media (max-width: 600px) {
+  .crb { font-size: 1.03rem; line-height: 1.75; }
+  .crb figure[data-type="cb-mosaic"] > div { gap: var(--space-2xs); }
+}

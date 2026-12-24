@@ -1,575 +1,139 @@
-/* Ajustes para pantallas pequeñas */
-@media screen and (max-width: 600px) {
+/* ═══════════════════════════════════════════════════════════
+   CRÓNICAS: DETALLE  —  El Rincón de Chacho
+   Prefijo: crd-
+   ═══════════════════════════════════════════════════════════ */
+
+.crd {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  padding-bottom: var(--space-2xl);
+  background: var(--bg-deep);
 }
 
-/* -------------------------------------------- */
-/* --------------- DYNAMIC CLASSES -------------- */
-/* -------------------------------------------- */
-.btn-like-active i,
-.btn-like-active p {
-  color: var(--fourth-color);
+.crd--state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+.crd--state p {
+  font-family: var(--secondary-font);
+  font-size: var(--text-base);
+  color: var(--text-body-dark);
+}
+.crd--state a { color: var(--third-color); font-size: var(--text-base); }
+
+/* ── Progreso de lectura, pegado a la navbar ── */
+.crd-progress {
+  position: sticky;
+  top: 80px;
+  z-index: 700;
+  height: 3px;
+  margin-bottom: -3px;
+}
+.crd-progress > div {
+  height: 100%;
+  background: var(--color-cronicas);
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
-/* --------------------------------------------------------------------- */
-/* --------------- CUSTOM STYLES FROM IMPORTED COMPONENTS -------------- */
-/* --------------------------------------------------------------------- */
-.delete-btn-custom {
-  margin: 0;
-}
-
-.delete-btn-custom i {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--fourth-color);
-}
-
-/* -------------------------------------------- */
-/* --------------- CRONICA TITLE -------------- */
-/* -------------------------------------------- */
-
-.cronica-detail-title {
-  width: clamp(300px, 100%, 800px);
-  margin: 1rem auto 0rem;
-}
-
-.cronica-detail-title .back-btn,
-.cronica-detail-title .back-btn i {
-  color: var(--fourth-color);
-  font-size: 0.8rem;
-}
-
-.cronica-detail-title .back-btn {
+.crd .crd-back {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-}
-
-.cronica-detail-title h1 {
-  margin-top: 1rem;
-  font-size: 2.5rem;
-  font-family: var(--secondary-font);
-  font-weight: normal;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.cronica-detail-title h1 span {
-  font-size: 2.5rem;
-  font-family: var(--accent-font);
-  font-weight: bolder;
-  text-transform: none;
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  background-clip: text;
-  color: transparent;
-}
-
-.cronica-detail-title h3 {
-  font-size: 0.9rem;
-  font-family: var(--secondary-font);
-  font-weight: 300;
-  text-transform: uppercase;
-  letter-spacing: 5px;
-  text-align: center;
-}
-
-.cronica-detail-title .cronica-detail-title-border {
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  height: 5px;
-  width: 150px;
-  margin: 1.5rem auto 0rem;
-}
-
-/* --------------------------------------------- */
-/* --------------- CRONICA DETAIL -------------- */
-/* --------------------------------------------- */
-
-.cronica-detail {
-  width: clamp(300px, 100%, 800px);
-  margin: 2.5rem auto 0rem;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.cronica-detail article .cronica-detail-image {
-  position: relative;
-  max-height: 400px;
-}
-
-.cronica-detail article .cronica-detail-image span {
-  position: absolute;
-  right: 0.8rem;
-  top: 0.8rem;
-  cursor: pointer;
-  margin-left: 1rem;
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  padding: 0.35rem 1rem;
-  border-radius: 10px;
-  color: white;
-  font-weight: bold;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
-}
-
-.cronica-detail article .cronica-detail-image img {
-  width: 100%;
-  max-height: 400px;
-  object-fit: cover;
-  display: block;
-}
-
-/* --------------------------------------------- */
-/* --------------- CRONICA INFORMATION --------- */
-/* --------------------------------------------- */
-.cronica-author {
-  width: clamp(300px, 100%, 800px);
-  margin: 0.4rem auto 0rem;
-  background-color: white;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid lightgray;
+  gap: var(--space-xs);
   padding: 0.5rem 1rem;
-  display: flex;
-  gap: 2rem;
-  align-items: center;
+  background: rgba(10, 10, 10, 0.72);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  transition: border-color var(--transition-base);
+}
+.crd .crd-back:hover { border-color: var(--third-color); }
+.crd .crd-back i, .crd .crd-back div {
+  font-size: var(--text-sm);
+  color: var(--text-bright);
+}
+.crd .crd-back div { font-family: var(--secondary-font); }
+
+.crd .crd-draft {
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  background: var(--status-yellow-bg-strong);
+  font-family: var(--secondary-font);
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  color: var(--status-yellow);
 }
 
-.cronica-author img {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  display: block;
-  border-radius: 50%;
-  background: linear-gradient(to bottom, lightgray, white, white);
-}
-
-.cronica-author .cronica-author-details {
-  display: flex;
-  gap: 0.7rem;
-  flex-direction: column;
-}
-
-.cronica-author .cronica-author-details .cronica-author-details-kpi {
-  display: flex;
-  gap: 2.5rem;
-}
-
-.cronica-author
-  .cronica-author-details
-  .cronica-author-details-kpi
-  .cronica-author-details-kpi-icon {
-  display: flex;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  align-items: center;
-}
-
-.cronica-author
-  .cronica-author-details
-  .cronica-author-details-kpi
-  .cronica-author-details-kpi-icon
-  i,
-.cronica-author
-  .cronica-author-details
-  .cronica-author-details-kpi
-  .cronica-author-details-kpi-icon
-  p {
-  color: gray;
-}
-
-.cronica-author .cronica-author-details .cronica-like-btn button {
-  border: 1px solid lightgray;
-  padding: 0.5rem;
-  border-radius: 5px;
-  width: 130px;
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
-  font-size: 0.85rem;
-}
-
-.cronica-author .cronica-author-details .cronica-like-btn .liked-btn {
-  color: var(--fourth-color);
-}
-
-.cronica-author .cronica-author-details .cronica-like-btn .non-liked-btn {
-  color: gray;
-}
-
-.cronica-author .cronica-author-details .cronica-like-btn button i {
-  margin-right: 0.5rem;
-}
-
-/* --------------------------------------------- */
-/* --------------- CRONICA BODY ---------------- */
-/* --------------------------------------------- */
-.cronica-body {
-  width: clamp(300px, 100%, 800px);
-  margin: 3rem auto 0rem;
-  text-align: justify;
-}
-
-.cronica-images,
-.cronica-audios,
-.cronica-videos {
-  margin-top: 2rem;
-  margin-inline: auto;
-  width: clamp(300px, 100%, 800px);
+/* ── Me gusta ── */
+.crd-like {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xl) var(--space-md) 0;
+}
+.crd-like small {
+  font-family: var(--secondary-font);
+  font-size: var(--text-xs);
+  color: var(--text-muted-dark);
 }
 
-.cronica-images h3,
-.cronica-audios h3,
-.cronica-videos h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  border-bottom: 2px solid #ccc;
-  padding-bottom: 0.5rem;
+/* ── Otros años ── */
+.crd-neighbors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-md);
+  max-width: 1040px;
+  margin: var(--space-2xl) auto 0;
+  padding-inline: var(--space-lg);
 }
-
-.cronica-images-content,
-.cronica-audios-content,
-.cronica-videos-content {
+.crd .crd-neighbor {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5rem;
-}
-
-.cronica-images-content figure,
-.cronica-audios-content figure,
-.cronica-videos-content figure {
-  flex: 1 1 calc(50% - 1.5rem); /* Ajusta al 50% del contenedor menos el gap */
-  max-width: calc(50% - 1.5rem); /* Asegura un ancho máximo igual al cálculo */
-  min-width: calc(50% - 1.5rem); /* Consistencia entre flex y tamaños mínimos */
-  border: 1px solid #eee;
-  border-radius: 5px;
+  align-items: flex-end;
+  min-height: 200px;
   overflow: hidden;
-  background: #f9f9f9;
-  display: flex;
-  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  transition: border-color var(--transition-slow);
 }
-
-/* Imagenes adicionales */
-.cronica-images-content figure img {
+.crd .crd-neighbor:hover { border-color: var(--color-cronicas-border); }
+.crd .crd-neighbor img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 250px; /* altura fija para mantener uniformidad */
-  object-fit: cover; /* Ajusta la imagen sin deformarla, recortando si es necesario */
-  display: block;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
 }
-
-/* Audios adicionales */
-.cronica-audios-content figure audio {
+.crd .crd-neighbor > div {
+  position: relative;
   width: 100%;
-  object-fit: cover; /* Ajusta la imagen sin deformarla, recortando si es necesario */
-  display: block;
+  padding: var(--space-xl) var(--space-md) var(--space-md);
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 30%, transparent);
+}
+.crd-neighbor small {
+  font-family: var(--secondary-font);
+  font-size: var(--text-xs);
+  color: var(--text-body-dark);
+}
+.crd-neighbor h3 {
+  font-family: var(--display-font);
+  font-size: 1.3rem;
+  font-weight: var(--fw-extrabold);
+  color: var(--text-bright);
 }
 
-/* Videos adicionales */
-.cronica-videos figure video {
-  width: 100%;
-  height: 250px; /* altura fija para mantener uniformidad */
-  display: block;
-}
-
-/* Epígrafes */
-.cronica-images-content figure figcaption,
-.cronica-audios-content figure figcaption,
-.cronica-videos-content figure figcaption {
-  padding: 0.5rem;
-  font-size: 0.8rem;
-  color: #555;
-  text-align: center;
-}
-
-/* --------------------------------------------- */
-/* --------------- COMMENTS -------------------- */
-/* --------------------------------------------- */
-.cronica-comments {
-  width: clamp(300px, 100%, 800px);
-  margin: 3rem auto 2rem;
-}
-
-.cronica-comments .cronica-comments-form {
-  width: 100%;
-  margin-top: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.cronica-comments .cronica-comments-form textarea {
-  font-size: 0.85rem;
-  resize: none;
-  width: 100%;
-  height: 100px;
-  overflow-y: scroll;
-  border-radius: 5px;
-  border: 1px solid lightgray;
-  padding: 0.5rem;
-}
-
-.cronica-comments .cronica-comments-form button {
-  cursor: pointer;
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  padding: 0.35rem 1rem;
-  border-radius: 5px;
-  color: white;
-  font-weight: bold;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
-  width: 150px;
-  align-self: flex-end;
-}
-
-.cronica-comments .cronica-comments-details {
-  margin: 2rem auto;
-}
-
-.cronica-comments .cronica-comments-details .cronica-comments-details-example {
-  background-color: white;
-  border: 1px solid lightgray;
-  padding: 1rem;
-  border-radius: 5px;
-  margin-bottom: 1rem;
-}
-
-/* --------------- COMMENT HEAD -------------------- */
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-head
-  .comment-author {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-head
-  .comment-author
-  img {
-  height: 40px;
-  width: 40px;
-  border-radius: 50%;
-}
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-head
-  .comment-author
-  .comment-author-name
-  p {
-  margin-top: 0.3rem;
-}
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-head
-  p {
-  font-size: 0.7rem;
-  color: gray;
-}
-
-/* --------------- COMMENT BODY -------------------- */
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-body
-  p {
-  border-top: 1px solid lightgray;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  font-size: 0.85rem;
-}
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-body
-  textarea {
-  border: 1px solid lightgray;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  font-size: 0.85rem;
-  resize: none;
-  width: 100%;
-  background-color: rgb(255, 255, 220);
-}
-
-/* --------------- COMMENT REACTIONS -------------------- */
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-buttons {
-  margin-top: 1rem;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-buttons
-  .comment-reaction
-  button {
-  display: flex;
-  gap: 0.3rem;
-}
-
-.comment-reaction .editing-btn {
-  color: orange;
-}
-
-.comment-reaction .reply-btn {
-  color: green;
-}
-
-.comment-reaction .non-reply-btn {
-  color: var(--fourth-color);
-}
-
-.editing-btn-menu {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.editing-btn-menu-save {
-  margin-left: 3rem;
-  background-color: var(--primary-color);
-  color: white;
-  padding: 0.3rem;
-  border-radius: 5px;
-}
-
-.editing-btn-menu-cancel {
-  background-color: var(--fourth-color);
-  color: white;
-  padding: 0.3rem;
-  border-radius: 5px;
-}
-
-/* --------------- MY REPLY -------------------- */
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-myreply {
-  margin-top: 1.5rem;
-}
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-myreply
-  form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-myreply
-  form
-  textarea {
-  font-size: 0.85rem;
-  resize: none;
-  width: 100%;
-  height: 100px;
-  overflow-y: scroll;
-  border-radius: 5px;
-  border: 1px solid lightgray;
-  padding: 0.5rem;
-}
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-myreply
-  form
-  button {
-  font-size: 0.8rem;
-  cursor: pointer;
-  background: linear-gradient(90deg, #ff8a00, #e52e71);
-  padding: 0.35rem 1rem;
-  border-radius: 5px;
-  color: white;
-  font-weight: bold;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
-  width: 100px;
-  align-self: flex-end;
-}
-
-/* --------------- COMMENT REPLIES -------------------- */
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-replies {
-  margin: 2.5rem 0 0 4rem;
-  padding-left: 1rem;
-  border-left: 5px solid lightgray;
-}
-
-.cronica-comments
-  .cronica-comments-details
-  .cronica-comments-details-example
-  .cronica-comments-details-example-replies
-  .cronica-comments-details-example-reply {
-  margin-bottom: 1.5rem;
-}
-
-/* --------------------------------------------- */
-/* --------------- MEDIA QUERIES --------------- */
-/* --------------------------------------------- */
-
-@media only screen and (max-width: 1200px) {
-}
-
-@media only screen and (max-width: 750px) {
-  .cronica-author .cronica-author-details .cronica-author-details-kpi .to-hide {
-    display: none;
-  }
-
-  .cronica-comments
-    .cronica-comments-details
-    .cronica-comments-details-example
-    .cronica-comments-details-example-head
-    .response-date {
-    display: none;
-  }
-
-  .editing-btn-menu-save {
-    margin-left: 0rem;
-  }
-
-  .cronica-images-content,
-  .cronica-audios-content,
-  .cronica-videos-content {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .cronica-images-content figure,
-  .cronica-audios-content figure,
-  .cronica-videos-content figure {
-    flex: 1 1 100%;
-    max-width: 100%;
-  }
-
-  @media only screen and (max-width: 500px) {
-  }
+@media (max-width: 600px) {
+  .crd .crd-back { top: var(--space-sm); left: var(--space-sm); }
+  .crd-like { padding-top: var(--space-xl); }
+  .crd-neighbors { padding-inline: var(--space-md); margin-top: var(--space-xl); }
 }

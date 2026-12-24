@@ -1,93 +1,108 @@
 // Import React dependencies
 import React from "react";
 import { Link } from "react-router-dom";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "react-toastify";
 
 // Imports CSS & helpers
 import "./CronicaIndexStyles.css";
 import { formatDate } from "../../../../helpers/dateFormatter";
+import contentSummary from "../../../../helpers/cronicas/contentSummary";
 
 //Import React Query functions
-import fetchAllCronicas from "../../../../reactquery/cronica/fetchAllCronicas";
+import fetchAllCronicasAdmin from "../../../../reactquery/cronica/fetchAllCronicasAdmin";
 import deleteCronica from "../../../../reactquery/cronica/deleteCronica";
 
 // Import components
 import DeleteButton from "../../../Layout/Buttons/DeleteButton";
 import EditButton from "../../../Layout/Buttons/EditButton";
+import ViewButton from "../../../Layout/Buttons/ViewButton";
 
 const CronicaIndex = () => {
-  // React Query para invalidar o refrescar queries
   const queryClient = useQueryClient();
 
-  // Utilizar React Query para manejar el estado de la petición de Cronicas
-  const {
-    data: cronicasData,
-    isLoading: isLoadingCronicas,
-    isError: isErrorCronicas,
-    error: errorCronicas,
-  } = useQuery({
-    queryKey: ["fetchAllCronicas"],
-    queryFn: fetchAllCronicas,
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ["cronicas-admin"],
+    queryFn: fetchAllCronicasAdmin,
   });
 
-  // Mutación para eliminar una cronica
-  const deleteCronicaMutation = useMutation({
-    mutationFn: ({ cronicaId }) => deleteCronica({ cronicaId }),
+  const deleteMutation = useMutation({
+    mutationFn: deleteCronica,
     onSuccess: () => {
-      // Una vez borrado, invalida la query para refrescar la lista de comentarios
-      queryClient.invalidateQueries(["fetchAllCronicas"]);
+      toast.success("Crónica eliminada");
+      queryClient.invalidateQueries({ queryKey: ["cronicas-admin"] });
+      queryClient.invalidateQueries({ queryKey: ["fetchAllCronicas"] });
     },
-    onError: (error) => {
-      console.error("Error al eliminar la cronica:", error.message);
-    },
+    onError: (failure) => toast.error(failure.message),
   });
 
-  // Manejar estados de carga y error de ambas queries
-  if (isLoadingCronicas) return <p>Cargando crónicas...</p>;
-  if (isErrorCronicas) return <p>Error en crónicas: {errorCronicas.message}</p>;
-
-  const allCronicas = cronicasData.cronicas;
+  const cronicas = data?.cronicas ?? [];
 
   return (
-    <div className="cronica-index-container">
-      <div className="cronica-index-head">
-        <h3>Crónicas</h3>
-        <Link to="crear">
-          <i class="fa-solid fa-plus"></i>
-          <p>Nueva crónica</p>
+    <div className="aci">
+      <header className="aci-header">
+        <div>
+          <h1>Crónicas</h1>
+          <p>{data ? `${cronicas.length} en total` : "Cargando..."}</p>
+        </div>
+        <Link className="aci-create" to="/admin/cronicas/crear">
+          <i className="fa-solid fa-plus"></i> Nueva crónica
         </Link>
-      </div>
-      <div className="cronica-index-content">
-        <table>
-          <thead>
-            <tr>
-              <th>Año</th>
-              <th>Título</th>
-              <th>Fecha</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            {allCronicas?.map((cronica) => (
-              <tr key={cronica._id}>
-                <td>{cronica.year}</td>
-                <td>{cronica.title}</td>
-                <td>{formatDate(cronica.publishedDate)}</td>
-                <td>
-                  <div className="cronica-index-table-actions">
-                    <EditButton to={`editar/${cronica._id}`} />
-                    <DeleteButton
-                      customCSSClass="delete-btn-custom"
-                      onClick={deleteCronicaMutation.mutate}
-                      id={{ cronicaId: cronica._id }}
-                    />
+      </header>
+
+      {isLoading || isError || cronicas.length === 0 ? (
+        <p className="aci-state">
+          {isLoading
+            ? "Cargando crónicas..."
+            : isError
+              ? error.message
+              : "Todavía no hay crónicas. Creá la primera."}
+        </p>
+      ) : (
+        <ul className="aci-list">
+          {cronicas.map((cronica) => {
+            const isDraft = cronica.status === "draft";
+            return (
+              <li className="aci-row" key={cronica._id}>
+                <strong className="aci-year">{cronica.year ?? "—"}</strong>
+                {cronica.heroImage ? (
+                  <img src={cronica.heroImage} alt="" loading="lazy" />
+                ) : (
+                  <div className="aci-no-image">
+                    <i className="fa-regular fa-image"></i>
                   </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                )}
+                <div className="aci-info">
+                  <h2>{cronica.title || "Sin título"}</h2>
+                  <p>
+                    {[
+                      isDraft
+                        ? `Editado el ${formatDate(cronica.updatedAt)}`
+                        : `Publicada el ${formatDate(cronica.publishedDate)}`,
+                      contentSummary(cronica),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                </div>
+                <div
+                  className={`aci-badge aci-badge--${isDraft ? "draft" : "published"}`}
+                >
+                  {isDraft ? "Borrador" : "Publicada"}
+                </div>
+                <div className="aci-actions">
+                  <ViewButton to={`/cronicas/${cronica._id}`} />
+                  <EditButton to={`/admin/cronicas/editar/${cronica._id}`} />
+                  <DeleteButton
+                    onClick={deleteMutation.mutate}
+                    id={{ cronicaId: cronica._id }}
+                  />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 };
