@@ -55,6 +55,15 @@
   );
 }
 
+.crh .crh-hero--fade-in::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -1px 0 auto;
+  height: 34%;
+  background: linear-gradient(to bottom, var(--bg-deep) 2%, transparent);
+}
+
 .crh-hero-content {
   position: relative;
   z-index: 1;

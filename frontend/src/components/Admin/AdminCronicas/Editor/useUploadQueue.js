@@ -54,7 +54,7 @@ const withType = (file) => {
 /* Cola de subida: cada archivo va por su lado, de a 3 en simultáneo. Si uno
    falla, los demás siguen y ese se puede reintentar solo.
    onUploaded recibe { kind, url, order, meta }. */
-const useUploadQueue = (onUploaded) => {
+const useUploadQueue = (onUploaded, basePath) => {
   const [uploads, setUploads] = useState([]);
   const controllers = useRef(new Map());
   const nextOrder = useRef(0);
@@ -76,6 +76,7 @@ const useUploadQueue = (onUploaded) => {
           file: upload.file,
           kind: upload.kind,
           signal: controller.signal,
+          basePath,
           onProgress: (progress) => patch(upload.id, { progress }),
         });
         if (controller.signal.aborted) return;
@@ -88,7 +89,7 @@ const useUploadQueue = (onUploaded) => {
         controllers.current.delete(upload.id);
       }
     },
-    [patch],
+    [patch, basePath],
   );
 
   // Toma de la cola mientras haya lugar

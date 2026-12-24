@@ -1,0 +1,22 @@
+/* Reacciones de Crónicas: la propia queda encendida con su color.
+   La clase va repetida para ganarle a los colores de quien las contiene. */
+.crx-btn.crx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  min-width: 32px;
+  min-height: 32px;
+}
+.crx-btn.crx-btn > i { font-size: var(--text-md); }
+.crx-btn.crx-btn > b {
+  font-family: var(--secondary-font);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+}
+.crx-btn.crx-btn > i, .crx-btn.crx-btn > b { color: var(--text-body-dark); transition: color var(--transition-base); }
+.crx-btn.crx-btn:hover > i, .crx-btn.crx-btn:hover > b { color: var(--third-color); }
+.crx-btn.crx-btn[aria-pressed="true"] > b { color: var(--text-bright); }
+.crx-btn--laugh.crx-btn[aria-pressed="true"] > i { color: var(--color-podrida); }
+.crx-btn--heart.crx-btn[aria-pressed="true"] > i { color: var(--color-cronicas); }
+.crx-btn--clap.crx-btn[aria-pressed="true"] > i { color: var(--third-color); }

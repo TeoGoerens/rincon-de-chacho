@@ -9,6 +9,10 @@ import {
   buildProdeEmailHTML,
   escapeHtml,
 } from "../../helpers/prodeEmailTemplate.js";
+import {
+  archiveOpenSolicitadas,
+  reopenSolicitadas,
+} from "./solicitadaRepository.js";
 import { deleteMediaByUrl, isOwnMediaUrl } from "../../helpers/cronicaStorage.js";
 
 const MEDIA_FIELDS = ["images", "audios", "videos"];
@@ -232,6 +236,7 @@ export default class CronicaRepository extends baseRepository {
     cronica.status = "published";
     cronica.publishedDate = new Date();
     await cronica.save();
+    await archiveOpenSolicitadas(cronica);
 
     const failedEmails = notify ? await this.notifyPublication(cronica) : [];
     return { cronica, failedEmails };
@@ -319,6 +324,7 @@ export default class CronicaRepository extends baseRepository {
     if (!cronica) throw httpError("La crónica no fue encontrada", 404);
 
     await CronicaComment.deleteMany({ cronicaId });
+    await reopenSolicitadas(cronicaId);
     await deleteMediaByUrl(collectMediaUrls(cronica));
     return cronica;
   };

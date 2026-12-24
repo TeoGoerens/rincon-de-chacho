@@ -9,7 +9,7 @@ import {
 const repository = new CronicaRepository();
 
 /* Envuelve cada acción: responde { message, ...datos } y deriva los errores */
-const action = (message, handler) => async (req, res, next) => {
+export const action = (message, handler) => async (req, res, next) => {
   try {
     const data = await handler(req);
     res.status(200).json({ message, ...data });

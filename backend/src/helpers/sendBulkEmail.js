@@ -65,9 +65,9 @@ export async function sendBulkEmail({
         ToAddresses: [recipient.email],
       },
       Message: {
-        Subject: { Data: subject },
+        Subject: { Data: subject, Charset: "UTF-8" },
         Body: {
-          Html: { Data: html }, // Contenido HTML
+          Html: { Data: html, Charset: "UTF-8" }, // Contenido HTML
         },
       },
     };

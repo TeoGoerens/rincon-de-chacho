@@ -26,14 +26,21 @@ const withRetry = async (task, signal) => {
 };
 
 /* Sube un archivo en partes de pocos MB y devuelve su URL pública.
-   onProgress recibe un número de 0 a 1. */
-const uploadCronicaFile = async ({ file, kind, onProgress, signal }) => {
+   onProgress recibe un número de 0 a 1. basePath: "/upload" para el admin de
+   crónicas, "/solicitadas/upload" para cualquier usuario. */
+const uploadCronicaFile = async ({
+  file,
+  kind,
+  onProgress,
+  signal,
+  basePath = "/upload",
+}) => {
   const source = kind === "image" ? await prepareImage(file) : file;
   assertActive(signal);
 
   const { key, uploadId, partSize } = await withRetry(
     () =>
-      cronicaRequest("post", "/upload/init", {
+      cronicaRequest("post", `${basePath}/init`, {
         kind,
         fileName: source.name,
         contentType: source.type,
@@ -50,7 +57,7 @@ const uploadCronicaFile = async ({ file, kind, onProgress, signal }) => {
 
       const { etag } = await withRetry(
         () =>
-          cronicaRequest("put", "/upload/part", chunk, {
+          cronicaRequest("put", `${basePath}/part`, chunk, {
             params: { key, uploadId, partNumber },
             headers: { "Content-Type": "application/octet-stream" },
             signal,
@@ -66,13 +73,17 @@ const uploadCronicaFile = async ({ file, kind, onProgress, signal }) => {
 
     const { url } = await withRetry(
       () =>
-        cronicaRequest("post", "/upload/complete", { key, uploadId, parts }),
+        cronicaRequest("post", `${basePath}/complete`, {
+          key,
+          uploadId,
+          parts,
+        }),
       signal,
     );
     onProgress?.(1);
     return url;
   } catch (error) {
-    cronicaRequest("post", "/upload/abort", { key, uploadId }).catch(() => {});
+    cronicaRequest("post", `${basePath}/abort`, { key, uploadId }).catch(() => {});
     throw error;
   }
 };

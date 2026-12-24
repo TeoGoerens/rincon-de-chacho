@@ -21,9 +21,17 @@ const environment =
 
 const FOLDER = `cronicas/${environment}/`;
 
+/* Archivos de las solicitadas: una carpeta por usuario */
+export const solicitadaFolder = (userId) =>
+  `${FOLDER}solicitadas/${userId}/`;
+export const SOLICITADA_MAX_MB = 500;
+
 /* S3 exige partes de 5 MB como mínimo (salvo la última) */
 export const PART_SIZE = 6 * 1024 * 1024;
-const MAX_FILE_SIZE = 2 * 1024 * 1024 * 1024; // 2 GB por archivo
+const MAX_FILE_MB = 2048;
+
+/* Dónde puede subir quien llama, y hasta cuánto pesa cada archivo */
+const ADMIN_SCOPE = { folder: FOLDER, maxMb: MAX_FILE_MB };
 
 const ALLOWED_TYPES = {
   image: ["image/jpeg", "image/png", "image/webp", "image/gif"],
@@ -42,17 +50,23 @@ const badRequest = (message) => {
 const publicUrl = (key) =>
   `https://${bucket()}.s3.${process.env.AWS_REGION}.amazonaws.com/${key}`;
 
-export const isOwnMediaUrl = (url) =>
-  typeof url === "string" && url.startsWith(publicUrl(FOLDER));
+/* La URL debe venir ya normalizada: una con "../" parecería estar en la
+   carpeta permitida y en realidad apuntaría a un archivo ajeno. */
+export const isOwnMediaUrl = (url, folder = FOLDER) => {
+  if (typeof url !== "string" || !url.startsWith(publicUrl(folder))) {
+    return false;
+  }
+  return !url.includes("%") && new URL(url).href === url;
+};
 
-const assertOwnKey = (key) => {
-  if (typeof key !== "string" || !key.startsWith(FOLDER)) {
+const assertOwnKey = (key, folder) => {
+  if (typeof key !== "string" || !key.startsWith(folder)) {
     throw badRequest("La referencia del archivo no es válida");
   }
 };
 
-const assertUploadRef = (key, uploadId) => {
-  assertOwnKey(key);
+const assertUploadRef = (key, uploadId, folder) => {
+  assertOwnKey(key, folder);
   if (typeof uploadId !== "string" || !uploadId) {
     throw badRequest("Falta el identificador de la subida");
   }
@@ -68,7 +82,10 @@ const safeFileName = (name) =>
     .replace(/^[-.]+|[-.]+$/g, "")
     .slice(-80) || "archivo";
 
-export const initUpload = async ({ kind, fileName, contentType, size }) => {
+export const initUpload = async (
+  { kind, fileName, contentType, size },
+  { folder, maxMb } = ADMIN_SCOPE,
+) => {
   if (!Object.hasOwn(ALLOWED_TYPES, kind)) {
     throw badRequest("Tipo de archivo no soportado");
   }
@@ -82,12 +99,14 @@ export const initUpload = async ({ kind, fileName, contentType, size }) => {
   if (!(Number(size) > 0)) {
     throw badRequest(`El archivo "${fileName}" está vacío`);
   }
-  if (Number(size) > MAX_FILE_SIZE) {
-    throw badRequest(`El archivo "${fileName}" supera los 2 GB`);
+  if (Number(size) > maxMb * 1024 * 1024) {
+    throw badRequest(
+      `El archivo "${fileName}" supera los ${maxMb >= 1024 ? `${maxMb / 1024} GB` : `${maxMb} MB`}`,
+    );
   }
 
   // UUID en la key: dos archivos con el mismo nombre nunca se pisan
-  const key = `${FOLDER}${crypto.randomUUID()}_${safeFileName(fileName)}`;
+  const key = `${folder}${crypto.randomUUID()}_${safeFileName(fileName)}`;
 
   const { UploadId } = await s3Client.send(
     new CreateMultipartUploadCommand({
@@ -101,10 +120,14 @@ export const initUpload = async ({ kind, fileName, contentType, size }) => {
   return { key, uploadId: UploadId, partSize: PART_SIZE };
 };
 
-export const uploadPart = async ({ key, uploadId, partNumber, body }) => {
-  assertUploadRef(key, uploadId);
+export const uploadPart = async (
+  { key, uploadId, partNumber, body },
+  { folder, maxMb } = ADMIN_SCOPE,
+) => {
+  assertUploadRef(key, uploadId, folder);
+  const maxParts = Math.ceil((maxMb * 1024 * 1024) / PART_SIZE);
   const number = Number(partNumber);
-  if (!Number.isInteger(number) || number < 1 || number > 10000) {
+  if (!Number.isInteger(number) || number < 1 || number > maxParts) {
     throw badRequest("Número de parte inválido");
   }
   if (!Buffer.isBuffer(body) || body.length === 0) {
@@ -124,8 +147,11 @@ export const uploadPart = async ({ key, uploadId, partNumber, body }) => {
   return { partNumber: number, etag: ETag };
 };
 
-export const completeUpload = async ({ key, uploadId, parts }) => {
-  assertUploadRef(key, uploadId);
+export const completeUpload = async (
+  { key, uploadId, parts },
+  { folder } = ADMIN_SCOPE,
+) => {
+  assertUploadRef(key, uploadId, folder);
   if (!Array.isArray(parts) || parts.length === 0) {
     throw badRequest("No se recibió ninguna parte del archivo");
   }
@@ -146,8 +172,11 @@ export const completeUpload = async ({ key, uploadId, parts }) => {
   return { url: publicUrl(key) };
 };
 
-export const abortUpload = async ({ key, uploadId }) => {
-  assertUploadRef(key, uploadId);
+export const abortUpload = async (
+  { key, uploadId },
+  { folder } = ADMIN_SCOPE,
+) => {
+  assertUploadRef(key, uploadId, folder);
   await s3Client.send(
     new AbortMultipartUploadCommand({
       Bucket: bucket(),

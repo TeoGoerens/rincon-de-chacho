@@ -24,6 +24,14 @@ export const getUserRole = () => {
   );
 };
 
+export const getUserName = () => {
+  const auth = store.getState().users?.userAuth;
+  const { first_name, last_name } = auth?.first_name
+    ? auth
+    : (auth?.userToDisplay ?? {});
+  return first_name ? { first_name, last_name } : null;
+};
+
 export const getUserEmail = () => {
   return (
     store.getState().users?.userAuth?.email ||

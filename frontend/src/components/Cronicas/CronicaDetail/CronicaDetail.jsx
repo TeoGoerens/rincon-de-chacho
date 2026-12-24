@@ -17,6 +17,7 @@ import updateCronicaViewsById from "../../../reactquery/cronica/updateCronicaVie
 //Import components
 import CronicaArticle from "../CronicaArticle/CronicaArticle";
 import { LikeButton, LikedBy } from "../CronicaLikes/CronicaLikes";
+import SolicitadasOfYear from "../Solicitadas/SolicitadasOfYear";
 import CronicaComments from "../CronicaComments/CronicaComments";
 
 //----------------------------------------
@@ -178,6 +179,8 @@ const CronicaDetail = () => {
           {cronica.views} {cronica.views === 1 ? "lectura" : "lecturas"}
         </small>
       </div>
+
+      <SolicitadasOfYear cronicaId={id} year={cronica.year} />
 
       <CronicaComments cronicaId={id} />
 

@@ -138,14 +138,6 @@
 .crc-actions button:hover > i, .crc-actions button:hover > b,
 .crc-actions button[aria-pressed="true"] > b { color: var(--third-color); }
 
-/* ── Reacciones: la propia queda encendida con su color ── */
-.crc-actions .crc-reaction { justify-content: center; min-width: 32px; }
-.crc-actions .crc-reaction > i { font-size: var(--text-md); }
-.crc-actions .crc-reaction[aria-pressed="true"] > b { color: var(--text-bright); }
-.crc-actions .crc-reaction--laugh[aria-pressed="true"] > i { color: var(--color-podrida); }
-.crc-actions .crc-reaction--heart[aria-pressed="true"] > i { color: var(--color-cronicas); }
-.crc-actions .crc-reaction--clap[aria-pressed="true"] > i { color: var(--third-color); }
-
 @media (max-width: 600px) {
   .crc { padding-inline: var(--space-md); margin-top: var(--space-xl); }
   /* Todo en un renglón, también en las respuestas */

@@ -29,11 +29,13 @@ import voteRouter from "./routes/chachos/voteRouter.js";
 import matchStatRouter from "./routes/chachos/matchStatRouter.js";
 import cronicaRouter from "./routes/cronica/cronicaRouter.js";
 import cronicaCommentRouter from "./routes/cronica/cronicaCommentRouter.js";
+import solicitadaRouter from "./routes/cronica/solicitadaRouter.js";
 import podridaRouter from "./routes/podrida/podridaRouter.js";
 import prodeRouter from "./routes/prode/prodeRouter.js";
 
 // ---------- CRON JOBS ----------
 import { startProdeDeadlineReminders } from "./crons/prodeDeadlineReminders.js";
+import { startSolicitadaReminders } from "./crons/solicitadaReminders.js";
 
 // ---------- FUNCION DE INICIO DEL SERVIDOR ----------
 const startServer = async () => {
@@ -44,6 +46,8 @@ const startServer = async () => {
 
     // Recordatorios de deadline del Prode (cron cada 15 min)
     startProdeDeadlineReminders();
+    // Recordatorio bimestral de Solicitadas (no corre en desarrollo)
+    startSolicitadaReminders();
 
     // ---------- CONFIGURAR RUTAS ----------
     app.use("/api/users", userRouter);
@@ -54,6 +58,8 @@ const startServer = async () => {
     app.use("/api/chachos/tournament-round", tournamentRoundRouter);
     app.use("/api/chachos/vote", voteRouter);
     app.use("/api/chachos/match-stat", matchStatRouter);
+    // Antes que /api/cronica: si no, "/:id" se queda con la ruta
+    app.use("/api/cronica/solicitadas", solicitadaRouter);
     app.use("/api/cronica", cronicaRouter);
     app.use("/api/cronica/comment", cronicaCommentRouter);
     app.use("/api/podrida", podridaRouter);

@@ -22,6 +22,7 @@ import deleteReplyFromComment from "../../../reactquery/cronica/deleteReplyFromC
 
 //Import components
 import CronicaAvatar from "../CronicaAvatar/CronicaAvatar";
+import CronicaReactions from "../CronicaReactions/CronicaReactions";
 import DeleteButton from "../../Layout/Buttons/DeleteButton";
 
 //----------------------------------------
@@ -84,22 +85,6 @@ const CommentForm = ({
   );
 };
 
-const REACTIONS = [
-  {
-    reaction: "laugh",
-    field: "laughs",
-    icon: "fa-face-laugh-squint",
-    label: "Me hizo reír",
-  },
-  { reaction: "heart", field: "likes", icon: "fa-heart", label: "Me encanta" },
-  {
-    reaction: "clap",
-    field: "claps",
-    icon: "fa-hands-clapping",
-    label: "Aplauso",
-  },
-];
-
 /* Un comentario o una respuesta: se ven y se comportan igual */
 const Entry = ({
   entry,
@@ -144,20 +129,7 @@ const Entry = ({
         )}
 
         <div className="crc-actions">
-          {REACTIONS.map(({ reaction, field, icon, label }) => (
-            <button
-              key={reaction}
-              type="button"
-              className={`crc-reaction crc-reaction--${reaction}`}
-              title={label}
-              aria-label={`${label} (${entry[field].length})`}
-              aria-pressed={entry[field].includes(userId)}
-              onClick={() => onReact(reaction)}
-            >
-              <i className={`fa-solid ${icon}`}></i>
-              {entry[field].length > 0 && <b>{entry[field].length}</b>}
-            </button>
-          ))}
+          <CronicaReactions entry={entry} onReact={onReact} />
           {onReply && (
             <button
               type="button"

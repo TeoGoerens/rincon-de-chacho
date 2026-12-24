@@ -14,6 +14,9 @@ import contentSummary, {
 //Import React Query functions
 import fetchAllCronicas from "../../../reactquery/cronica/fetchAllCronicas";
 
+//Import components
+import SolicitadasTeaser from "../Solicitadas/SolicitadasTeaser";
+
 //----------------------------------------
 //HELPERS
 //----------------------------------------
@@ -35,6 +38,12 @@ const Arrow = () => (
     />
   </svg>
 );
+
+/* Recién publicada, la crónica encabeza la portada durante 15 días. Después
+   pasa adelante lo que se está armando para la próxima. */
+const STAR_MS = 15 * 24 * 60 * 60 * 1000;
+const isStar = (cronica) =>
+  Date.now() - new Date(cronica.publishedDate).getTime() < STAR_MS;
 
 /* Aparece al entrar en pantalla */
 const TimelineItem = ({ cronica }) => {
@@ -95,24 +104,32 @@ const CronicaHome = () => {
 
   const [latest, ...previous] = data?.cronicas ?? [];
 
-  if (isLoading || isError || !latest) {
+  if (isLoading || isError) {
     return (
       <div className="crh crh--state">
-        <p>
-          {isLoading
-            ? "Cargando crónicas..."
-            : isError
-              ? error.message
-              : "Todavía no hay crónicas publicadas."}
-        </p>
+        <p>{isLoading ? "Cargando crónicas..." : error.message}</p>
       </div>
     );
   }
 
+  if (!latest) {
+    return (
+      <div className="crh">
+        <SolicitadasTeaser />
+      </div>
+    );
+  }
+
+  const star = isStar(latest);
+
   return (
     <div className="crh">
-      {/* ── La última crónica ── */}
-      <Link className="crh-hero" to={`/cronicas/${latest._id}`}>
+      {!star && <SolicitadasTeaser />}
+
+      {/* ── La última crónica: debajo del diario, asoma desde el negro ── */}
+      <Link
+        className={`crh-hero${star ? "" : " crh-hero--fade-in"}`}
+        to={`/cronicas/${latest._id}`}>
         <img
           className="crh-hero-image"
           src={latest.heroImage}
@@ -131,6 +148,8 @@ const CronicaHome = () => {
           </div>
         </div>
       </Link>
+
+      {star && <SolicitadasTeaser />}
 
       {/* ── Años anteriores ── */}
       {previous.length > 0 && (

@@ -2,6 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Protest+Strike&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=League+Gothic&family=Mrs+Saint+Delafield&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap");
 
 :root {
   --primary-color: #191919;
@@ -15,6 +16,11 @@
   --secondary-font: "Poppins", sans-serif;
   --accent-font: "Protest Strike", sans-serif;
   --display-font: "Urbanist", var(--secondary-font);
+
+  /* El diario de Solicitadas: titulares, texto y firma */
+  --press-headline-font: "League Gothic", Impact, sans-serif;
+  --press-text-font: "Newsreader", Georgia, serif;
+  --signature-font: "Mrs Saint Delafield", cursive;
 
   /* ── Colores de sección ── */
   --color-home:     #94a3b8;
@@ -36,6 +42,18 @@
   --color-cronicas-soft:   #ff9aa2;
   --color-cronicas-bg:     rgba(230, 57, 70, 0.12);
   --color-cronicas-border: rgba(230, 57, 70, 0.45);
+
+  /* Papel de diario (Solicitadas). Las tintas pasan 7:1 sobre el papel. */
+  --paper:         #d9d8d3;
+  --paper-edge:    #a9a8a2;  /* hojas que asoman debajo */
+  --paper-edge-2:  #7d7c77;
+  --ink:           #141414;
+  --ink-soft:      #3a3936;
+  --ink-line:      rgba(20, 20, 20, 0.3);
+  --ink-red:       #7a0d18;  /* texto y subrayados */
+  --ink-red-fill:  #ae1120;  /* fondo del botón principal, con texto blanco */
+  --ink-red-hover: #8a0c18;
+  --on-ink-red:    #ffffff;
 
   /* ── Fondos oscuros ── */
   --bg-deep:        #0a0a0a;
